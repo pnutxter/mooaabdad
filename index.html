@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>หมูอาบแดดไชยปราการ | หมูแดดเดียวเชียงใหม่ สูตรแม่อร</title>
 <meta name="description" content="หมูอาบแดดไชยปราการ สูตรแม่อร ทำสดจากครัวไม้กลางหุบเขาไชยปราการ จ.เชียงใหม่ คัดเนื้อสะโพกนุ่มฉ่ำ หมักเข้าเนื้อรสกลมกล่อม หวานเค็มละมุน ตากแดดธรรมชาติ ไม่ใส่สารกันบูด ส่งตรงถึงบ้านคุณ">
+<link rel="icon" type="image/png" href="images/logo.png">
 
 <!-- Tailwind CSS CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- มาตรฐาน Google Fonts: Inter + IBM Plex Sans Thai (ฟอนต์มาตรฐานโมเดิร์น อ่านง่ายทุกขนาดหน้าจอ) -->
+<!-- Google Fonts: Inter + IBM Plex Sans Thai -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@
           line: '#06C755',
         },
         fontFamily: {
-          sans: ['"IBM Plex Sans Thai"', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+          sans: ['"IBM Plex Sans Thai"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
           mono: ['"IBM Plex Mono"', 'monospace'],
         }
       }
@@ -46,24 +47,20 @@
     color: #2B231B;
     background-color: #FAF7F2;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
   .modal-backdrop { backdrop-filter: blur(5px); }
   .cart-list::-webkit-scrollbar { width: 5px; }
   .cart-list::-webkit-scrollbar-thumb { background: #D5CBBF; border-radius: 4px; }
   .admin-table th { font-weight: 600; text-align: left; padding: 12px; background: #FAF7F2; }
   .admin-table td { padding: 12px; border-top: 1px solid rgba(43,35,27,0.08); vertical-align: middle; }
-
   @keyframes pulse-dot {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.6); opacity: 0.45; }
   }
   .live-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
-
   .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.25s ease; }
   .faq-item.open .faq-answer { max-height: 380px; }
   .faq-item.open .faq-chevron { transform: rotate(180deg); }
-
   @media print {
     body * { visibility: hidden !important; }
     .print-area, .print-area * { visibility: visible !important; }
@@ -109,17 +106,14 @@
 <!-- NAVBAR -->
 <nav class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-ink/10 no-print">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-
     <!-- Logo -->
     <a href="#" class="flex items-center gap-3 shrink-0 group py-1">
-  <img src="images/logo.png" 
-       alt="โลโก้หมูอาบแดดไชยปราการ" 
-       class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-md group-hover:scale-105 transition duration-300">
-  <div>
-    <div class="font-bold text-lg sm:text-xl tracking-tight text-ink leading-tight">หมูอาบแดดไชยปราการ</div>
-    <div class="text-xs font-semibold text-terra mt-0.5">สูตรแม่อร · เชียงใหม่</div>
-  </div>
-</a>
+      <img src="images/logo.png" onerror="this.src='https://placehold.co/100x100/B8552E/ffffff?text=PORK'" alt="โลโก้หมูอาบแดดไชยปราการ" class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-md group-hover:scale-105 transition duration-300">
+      <div>
+        <div class="font-bold text-lg sm:text-xl tracking-tight text-ink leading-tight">หมูอาบแดดไชยปราการ</div>
+        <div class="text-xs font-semibold text-terra mt-0.5">สูตรแม่อร · เชียงใหม่</div>
+      </div>
+    </a>
 
     <!-- Center Navigation Links (Desktop) -->
     <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink-soft">
@@ -177,20 +171,17 @@
 <!-- HERO SECTION -->
 <section class="px-4 sm:px-6 py-12 md:py-16 relative overflow-hidden">
   <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
-
     <div class="md:col-span-7">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terra/10 border border-terra/20 text-terra text-xs font-semibold">
         <span>🏔️</span>
         <span>ต้นตำรับครัวไม้กลางหุบเขา · อ.ไชยปราการ จ.เชียงใหม่</span>
       </div>
-
       <h1 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-ink">
         หมูอาบแดดไชยปราการ <br class="hidden sm:inline">
-        <span class="text-terra">สูตรแม่อร หอมกระเทียมพริกไทย</span>
+        <span class="text-terra">สูตรแม่อร นุ่มฉ่ำ กลมกล่อม</span>
       </h1>
-
       <p class="mt-4 text-base sm:text-lg text-ink-soft leading-relaxed font-normal">
-        คัดเนื้อสะโพกหมูเกรดพรีเมียม มันน้อย หมักเครื่องเทศล้านนาและน้ำตาลปี๊บแท้ ตากแดดลมหนาวธรรมชาติ ไม่ใส่สารกันบูด ซีลสุญญากาศสดใหม่ ทอดเพียง 3 นาที กลิ่นหอมฟุ้ง กรอบนอกนุ่มฉ่ำถึงใจ
+        คัดเนื้อสะโพกหมูเกรดพรีเมียม มันน้อย หมักเข้าเนื้อสูตรโบราณ หวานเค็มละมุน ตากแดดลมหนาวธรรมชาติ ไม่ใส่สารกันบูด ไม่ใส่กระเทียมและพริกไทย เด็กทานง่าย ผู้ใหญ่ติดใจ ทอดเพียง 3 นาที หอมกรุ่น อร่อยถึงใจ
       </p>
 
       <!-- Trust Badges -->
@@ -199,10 +190,10 @@
           <span class="text-terra">✔</span> เนื้อสะโพกล้วน มันน้อย
         </span>
         <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm">
-          <span class="text-terra">✔</span> ไร้สารกันบูด & สีสังเคราะห์
+          <span class="text-terra">✔</span> รสกลมกล่อม เด็กทานง่าย
         </span>
         <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm">
-          <span class="text-terra">✔</span> ซีลสุญญากาศสดใหม่ทุกวัน
+          <span class="text-terra">✔</span> ไร้สารกันบูด ซีลสุญญากาศ
         </span>
       </div>
 
@@ -221,7 +212,7 @@
       </div>
     </div>
 
-    <!-- Hero Image Showcase (ชี้ไปที่โฟลเดอร์ images/hero1.jpg, hero2.jpg, hero3.jpg) -->
+    <!-- Hero Image Showcase -->
     <div class="md:col-span-5 relative">
       <div class="aspect-square rounded-3xl overflow-hidden shadow-xl bg-beige relative border-4 border-white">
         <div class="hero-slide absolute inset-0 w-full h-full opacity-100 transition-opacity duration-1000 z-10">
@@ -230,7 +221,7 @@
           <div class="absolute bottom-5 left-5 right-5 text-white">
             <span class="px-2.5 py-0.5 rounded-full bg-terra text-white text-[11px] font-bold uppercase tracking-wide">⭐ ขายดีอันดับ 1</span>
             <div class="text-xl font-bold mt-1.5">หมูแดดเดียวสูตรแม่อร</div>
-            <p class="text-xs text-white/80 mt-0.5">นุ่ม หอมกระเทียมพริกไทย ทอดร้อนๆ อร่อยแบบกิ๋นลำแต้ๆ</p>
+            <p class="text-xs text-white/80 mt-0.5">นุ่มฉ่ำ รสหวานเค็มละมุน ทอดร้อนๆ อร่อยแบบกิ๋นลำแต้ๆ</p>
           </div>
         </div>
         <div class="hero-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 z-0">
@@ -268,7 +259,6 @@
       <span id="liveCounter" class="font-bold text-terra tabular-nums text-base">28</span>
       <span class="text-ink-soft">คน</span>
     </div>
-
     <div class="hidden sm:flex items-center gap-6 text-xs sm:text-sm font-medium text-ink-soft">
       <span>✨ ตากแดดธรรมชาติ</span>
       <span>🌿 ปลอดสารกันบูด 100%</span>
@@ -278,7 +268,7 @@
   </div>
 </section>
 
-<!-- VALUE BUNDLES SECTION -->
+<!-- VALUE BUNDLES SECTION (คำนวณตามสถานะสินค้าพร้อมขาย) -->
 <section id="bundles" class="px-4 sm:px-6 py-14">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
@@ -286,69 +276,13 @@
       <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">เซ็ตอิ่มคุ้ม ส่งฟรีถึงบ้านในคลิกเดียว</h2>
       <p class="text-ink-soft mt-1.5 text-sm sm:text-base">เข้าเกณฑ์ส่งฟรีทันที (ครบ 3 ชิ้น และยอด ≥ ฿350) ประหยัดค่าส่ง ฿50 ทันที!</p>
     </div>
-
-    <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-      <!-- Bundle 1 -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border-2 border-terra/30 relative flex flex-col justify-between">
-        <div class="absolute top-4 right-4 bg-terra text-white text-xs font-bold px-3 py-1 rounded-full">🔥 ลดคู่ ฿10 + ส่งฟรี</div>
-        <div>
-          <div class="text-xs font-semibold text-terra uppercase">เซ็ตที่ 1 · แนะนำที่สุด</div>
-          <h3 class="text-xl sm:text-2xl font-bold mt-1 text-ink">เซ็ตครบเครื่องเมืองเหนือ (3 ชิ้น)</h3>
-          <p class="text-sm text-ink-soft mt-1">ได้ครบทั้ง หมูแดดเดียว + แคปหมูกรอบ + น้ำพริกกากหมู อร่อยฟินครบสูตร</p>
-
-          <ul class="mt-4 space-y-2 text-sm bg-cream rounded-2xl p-4 border border-ink/5">
-            <li class="flex justify-between items-center"><span>🍖 หมูแดดเดียวสูตรแม่อร × 1 แพ็ค</span><span class="font-mono text-ink-soft">฿189</span></li>
-            <li class="flex justify-between items-center"><span>🥓 แคปหมูกรอบ × 1 ห่อ</span><span class="font-mono text-ink-soft">฿89</span></li>
-            <li class="flex justify-between items-center"><span>🌶️ น้ำพริกกากหมู 200g × 1 กระปุก</span><span class="font-mono text-ink-soft">฿129</span></li>
-            <li class="flex justify-between items-center pt-2 border-t border-ink/10 text-forest font-semibold text-xs">
-              <span>✨ ลดพิเศษจับคู่ -฿10 + ส่งฟรีทั่วไทย (ประหยัด ฿50)</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-4">
-          <div>
-            <div class="text-xs text-ink-soft line-through">ปกติรวมส่ง ฿457</div>
-            <div class="text-2xl sm:text-3xl font-bold text-terra tabular-nums">฿397 <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full align-middle">ส่งฟรี</span></div>
-          </div>
-          <button onclick="addBundleSet('trio')" class="px-5 py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-md text-sm shrink-0">
-            + สั่งเซ็ตนี้เลย
-          </button>
-        </div>
-      </div>
-
-      <!-- Bundle 2 -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-ink/10 relative flex flex-col justify-between">
-        <div class="absolute top-4 right-4 bg-ink text-cream text-xs font-bold px-3 py-1 rounded-full">👨‍👩‍👧‍👦 ประจำครอบครัว</div>
-        <div>
-          <div class="text-xs font-semibold text-ink-soft uppercase">เซ็ตที่ 2 · สำหรับคนรักหมูแดดเดียว</div>
-          <h3 class="text-xl sm:text-2xl font-bold mt-1 text-ink">เซ็ตตุนติดตู้เย็น (หมู 3 แพ็ค)</h3>
-          <p class="text-sm text-ink-soft mt-1">ตุนช่องแข็งไว้ทอดทานได้นาน 1-3 เดือน สะดวก รวดเร็ว อร่อยได้ทุกวัน</p>
-
-          <ul class="mt-4 space-y-2 text-sm bg-cream rounded-2xl p-4 border border-ink/5">
-            <li class="flex justify-between items-center"><span>🍖 หมูแดดเดียวสูตรแม่อร × 3 แพ็ค</span><span class="font-mono text-ink-soft">฿567</span></li>
-            <li class="flex justify-between items-center"><span>❄️ ซีลสุญญากาศแยกทุกแพ็ค แบ่งทอดง่าย</span><span class="text-xs text-forest font-semibold">รวมในเซ็ต</span></li>
-            <li class="flex justify-between items-center pt-2 border-t border-ink/10 text-forest font-semibold text-xs">
-              <span>✨ ได้รับสิทธิ์ส่งฟรีทั่วไทยทันที (ประหยัดค่าส่ง ฿50)</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-4">
-          <div>
-            <div class="text-xs text-ink-soft line-through">ปกติรวมส่ง ฿617</div>
-            <div class="text-2xl sm:text-3xl font-bold text-ink tabular-nums">฿567 <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full align-middle">ส่งฟรี</span></div>
-          </div>
-          <button onclick="addBundleSet('pork3')" class="px-5 py-3 rounded-xl bg-ink text-white font-semibold hover:bg-terra transition shadow-md text-sm shrink-0">
-            + สั่งเซ็ตนี้เลย
-          </button>
-        </div>
-      </div>
+    <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto" id="bundlesContainer">
+      <!-- บันเดิลจะถูกเรนเดอร์โดย JavaScript เพื่อตรวจเช็คสถานะสินค้าว่าพร้อมขายหรือไม่ -->
     </div>
   </div>
 </section>
 
-<!-- PRODUCTS CATALOG -->
+<!-- PRODUCTS CATALOG (พร้อมระบบแจ้งเตือนสินค้าหมด) -->
 <section id="products" class="px-4 sm:px-6 py-14 bg-beige/40 border-t border-ink/5">
   <div class="max-w-6xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -356,7 +290,6 @@
         <span class="text-xs font-bold uppercase tracking-wider text-terra">🍖 เมนูโฮมเมด</span>
         <h2 class="text-2xl sm:text-3xl font-bold mt-1 text-ink">เลือกซื้อแยกตามใจชอบ</h2>
       </div>
-
       <!-- Live Free-Shipping Progress Bar on Storefront -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-terra/20 w-full md:w-96">
         <div class="flex items-center justify-between text-xs mb-1.5 font-medium">
@@ -368,7 +301,6 @@
         </div>
       </div>
     </div>
-
     <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </div>
 </section>
@@ -380,7 +312,6 @@
       <span class="inline-block px-3 py-1 rounded-full bg-terra/30 text-white text-xs font-bold tracking-wide uppercase mb-2">🍳 เคล็ดลับจากแม่อร</span>
       <h2 class="text-2xl sm:text-3xl font-bold text-cream">วิธีทอดให้อร่อย นุ่มฉ่ำ ไม่เหนียว</h2>
     </div>
-
     <div class="grid md:grid-cols-3 gap-5">
       <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-terra/40 transition">
         <div class="text-3xl mb-3">🍳</div>
@@ -389,7 +320,6 @@
           ตั้งน้ำมันไฟกลางค่อนอ่อน เมื่อน้ำมันเริ่มร้อนนำหมูลงทอด ใช้เวลาเพียง 2-3 นาที กลับด้านให้เหลืองทองสวยงามแล้วตักขึ้นทันที อย่าใช้ไฟแรงเพราะน้ำตาลปี๊บธรรมชาติจะไหม้ก่อน
         </p>
       </div>
-
       <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-terra/40 transition">
         <div class="text-3xl mb-3">♨️</div>
         <h3 class="text-lg font-bold text-cream">2. หม้อทอดไร้น้ำมัน</h3>
@@ -397,7 +327,6 @@
           ทาน้ำมันพืชบางๆ อบด้วยความร้อน 170°C ด้านแรก 5 นาที จากนั้นกลับด้านอบต่ออีก 3 นาที จะได้หมูแดดเดียวที่หอมกรุ่น นุ่มใน และไม่อมน้ำมัน
         </p>
       </div>
-
       <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-terra/40 transition">
         <div class="text-3xl mb-3">❄️</div>
         <h3 class="text-lg font-bold text-cream">3. วิธีเก็บรักษา</h3>
@@ -414,7 +343,6 @@
   <div class="max-w-3xl mx-auto text-center">
     <span class="inline-block px-3.5 py-1 rounded-full bg-terra/10 text-terra text-xs font-semibold mb-3">🏡 เรื่องราวของเรา</span>
     <h2 class="text-2xl sm:text-3xl font-bold text-ink">จากครัวไม้กลางหุบเขา สู่ "สูตรแม่อร ไชยปราการ"</h2>
-
     <div class="mt-6 space-y-4 text-sm text-ink-soft leading-relaxed text-justify sm:text-center font-normal">
       <p>
         ทุกอย่างเริ่มต้นจากครัวไม้หลังเล็กๆ ใน อ.ไชยปราการ จ.เชียงใหม่ ที่มีลมหนาวพัดผ่านตลอดปี หมูแดดเดียวสูตรนี้เป็นมรดกทางรสมือที่ตกทอดมาจากรุ่นคุณยายสู่แม่อร โดยเน้นการตากแดดธรรมชาติทีละนิด เพื่อให้เนื้อหมูแห้งพอดีแต่ยังคงความชุ่มฉ่ำ
@@ -423,7 +351,6 @@
         เราเลือกตากแดดธรรมชาติ ทิ้งไว้ให้ลมหนาวและแสงแดดค่อยๆ ดึงความชื้นออกไปทีละนิด จนได้เนื้อหมูที่แห้งพอดี ผิวด้านนอกตึงสวย แต่เนื้อข้างในยังนุ่มฉ่ำ หอมกลิ่นแดดธรรมชาติและเครื่องหมักสูตรเฉพาะ หวานเค็มกลมกล่อมอย่างลงตัว
       </p>
     </div>
-
     <div class="mt-8 pt-6 border-t border-ink/10 text-xs text-ink-soft">
       — ด้วยความตั้งใจจากครอบครัวเรา · อ.ไชยปราการ จ.เชียงใหม่ —
     </div>
@@ -437,7 +364,6 @@
       <span class="text-xs font-bold text-terra uppercase tracking-wider">❓ ข้อสงสัยยอดนิยม</span>
       <h2 class="text-2xl sm:text-3xl font-bold mt-1 text-ink">คำถามที่พบบ่อย (FAQ)</h2>
     </div>
-
     <div class="space-y-3">
       <div class="faq-item open bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-sm">
         <button onclick="toggleFaq(this)" class="w-full px-5 py-3.5 text-left font-semibold text-sm flex items-center justify-between gap-3 hover:bg-beige/30 transition">
@@ -450,7 +376,6 @@
           </p>
         </div>
       </div>
-
       <div class="faq-item bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-sm">
         <button onclick="toggleFaq(this)" class="w-full px-5 py-3.5 text-left font-semibold text-sm flex items-center justify-between gap-3 hover:bg-beige/30 transition">
           <span>2. สั่งอย่างไรถึงจะได้ส่งฟรี?</span>
@@ -462,7 +387,6 @@
           </p>
         </div>
       </div>
-
       <div class="faq-item bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-sm">
         <button onclick="toggleFaq(this)" class="w-full px-5 py-3.5 text-left font-semibold text-sm flex items-center justify-between gap-3 hover:bg-beige/30 transition">
           <span>3. หมูแดดเดียวรสชาติเป็นอย่างไร เค็มหรือเผ็ดไหม?</span>
@@ -485,28 +409,39 @@
       <h2 class="text-2xl sm:text-3xl font-bold text-ink">ติดต่อเรา & สั่งซื้อโดยตรง</h2>
       <p class="text-xs sm:text-sm text-ink-soft mt-1">ยินดีให้บริการและตอบคำถามทุกวันครับ</p>
     </div>
-
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <!-- LINE Official -->
       <a href="https://line.me/R/ti/p/~papa8128" target="_blank" rel="noopener" class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 hover:border-line text-center transition group">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-[#06C755]/10 flex items-center justify-center mb-2 group-hover:scale-110 transition text-line">💬</div>
+        <div class="w-12 h-12 mx-auto rounded-xl bg-[#06C755] flex items-center justify-center mb-2.5 group-hover:scale-110 shadow-sm shadow-[#06C755]/20 transition">
+          <svg class="w-7 h-7 text-white fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .269-.148.512-.39.628a.637.637 0 01-.279.063.618.618 0 01-.492-.244l-1.898-2.564v2.13a.634.634 0 01-.633.63.633.633 0 01-.63-.63V8.108c0-.269.148-.512.39-.628a.66.66 0 01.28-.064.612.612 0 01.49.244l1.9 2.568V8.108c0-.345.285-.63.63-.63.349 0 .63.285.63.63v4.771zM9.87 12.879a.634.634 0 01-.632.63.633.633 0 01-.63-.63V8.108a.63.63 0 011.262 0v4.771zm-2.433 0a.633.633 0 01-.633.63.633.633 0 01-.63-.63V8.75H4.42a.63.63 0 01-.63-.63c0-.346.281-.631.63-.631h3.385c.347 0 .628.285.628.63a.63.63 0 01-.627.631h-1.38v4.129zM21.727 5.85h-19.45A2.278 2.278 0 000 8.128v7.744c0 1.257 1.02 2.278 2.277 2.278h9.887l2.622 2.35a.622.622 0 001.042-.467v-1.883h5.899A2.278 2.278 0 0024 15.872V8.128c0-1.257-1.021-2.278-2.273-2.278z"/></svg>
+        </div>
         <div class="font-bold text-sm">LINE Official</div>
         <div class="text-xs text-ink-soft mt-0.5">@papa8128</div>
       </a>
 
+      <!-- Facebook -->
       <a href="https://www.facebook.com/papa8128" target="_blank" rel="noopener" class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 hover:border-blue-500 text-center transition group">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-blue-50 flex items-center justify-center mb-2 group-hover:scale-110 transition text-blue-600">📘</div>
+        <div class="w-12 h-12 mx-auto rounded-xl bg-[#1877F2] flex items-center justify-center mb-2.5 group-hover:scale-110 shadow-sm shadow-[#1877F2]/20 transition">
+          <svg class="w-7 h-7 text-white fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
         <div class="font-bold text-sm">Facebook</div>
         <div class="text-xs text-ink-soft mt-0.5">หมูอาบแดดไชยปราการ</div>
       </a>
 
+      <!-- TikTok -->
       <a href="https://www.tiktok.com/@papa8128" target="_blank" rel="noopener" class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 hover:border-black text-center transition group">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-black/5 flex items-center justify-center mb-2 group-hover:scale-110 transition">🎵</div>
+        <div class="w-12 h-12 mx-auto rounded-xl bg-black flex items-center justify-center mb-2.5 group-hover:scale-110 shadow-sm shadow-black/20 transition">
+          <svg class="w-6 h-6 text-white fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </div>
         <div class="font-bold text-sm">TikTok</div>
         <div class="text-xs text-ink-soft mt-0.5">@papa8128</div>
       </a>
 
+      <!-- Phone -->
       <div class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 text-center">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-terra/10 flex items-center justify-center mb-2 text-terra text-xl">📞</div>
+        <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-terra to-terra-dark text-white flex items-center justify-center mb-2.5 shadow-sm shadow-terra/20">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+        </div>
         <div class="font-bold text-sm">เบอร์โทรศัพท์</div>
         <div class="text-xs text-ink-soft mt-0.5 font-mono">094-694-4902</div>
       </div>
@@ -517,20 +452,13 @@
 <!-- FOOTER -->
 <footer class="bg-ink text-cream py-12 border-t border-white/10 text-xs text-cream/70">
   <div class="max-w-4xl mx-auto px-4 text-center">
-    <!-- โลโก้ขนาดใหญ่โดดเด่นกลาง Footer -->
     <div class="flex justify-center mb-4">
-      <img src="images/logo.png" 
-           alt="โลโก้หมูอาบแดดไชยปราการ" 
-           class="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-full bg-cream/10 p-2 shadow-lg ring-2 ring-terra/40 hover:scale-105 transition duration-300">
+      <img src="images/logo.png" onerror="this.src='https://placehold.co/100x100/B8552E/ffffff?text=PORK'" alt="โลโก้หมูอาบแดดไชยปราการ" class="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-full bg-cream/10 p-2 shadow-lg ring-2 ring-terra/40 hover:scale-105 transition duration-300">
     </div>
-
-    <!-- ชื่อร้านและสโลแกน -->
     <h4 class="font-bold text-xl sm:text-2xl text-cream tracking-wide">หมูอาบแดดไชยปราการ สูตรแม่อร</h4>
     <p class="text-sm text-cream/80 mt-1">ตากแดดธรรมชาติ ไม่ใส่สารกันบูด ผลิตสดใหม่จาก อ.ไชยปราการ จ.เชียงใหม่ 50180</p>
     <p class="text-xs text-terra-light font-medium mt-1">📞 สั่งซื้อ / ติดต่อ: 094-694-4902 · LINE: @papa8128</p>
-
     <div class="h-px w-24 bg-white/10 mx-auto my-5"></div>
-
     <p class="text-xs text-cream/50">© 2026 หมูอาบแดดไชยปราการ. สงวนลิขสิทธิ์</p>
   </div>
 </footer>
@@ -560,7 +488,6 @@
       <h3 class="text-lg font-bold">🛒 ตะกร้าสินค้า</h3>
       <button onclick="closeCart()" class="p-2 rounded-lg hover:bg-beige text-ink-soft">✕</button>
     </div>
-
     <div class="px-5 py-3 bg-beige/60 border-b border-ink/5">
       <div class="flex justify-between text-xs font-medium mb-1">
         <span class="text-ink">🚚 ความคืบหน้าส่งฟรี</span>
@@ -571,9 +498,7 @@
       </div>
       <p id="shippingHint" class="text-xs text-terra mt-1.5 font-medium"></p>
     </div>
-
     <div id="cartItems" class="cart-list flex-1 overflow-y-auto p-4 space-y-3"></div>
-
     <div id="crossSellBanner" class="hidden mx-4 mb-2 p-3.5 bg-yellow-50 border border-yellow-200 rounded-xl">
       <div class="text-xs font-bold text-terra">🔥 รับส่วนลดจับคู่เพิ่ม ฿10!</div>
       <p class="text-[11px] text-ink-soft mt-0.5">ซื้อคู่กับน้ำพริกกากหมู 200g อร่อยยิ่งขึ้น</p>
@@ -581,7 +506,6 @@
         + เพิ่มน้ำพริกลด ฿10
       </button>
     </div>
-
     <div class="p-4 border-t border-ink/10 bg-white space-y-2">
       <div class="flex justify-between text-xs text-ink-soft"><span>ยอดสินค้า</span><span id="subtotal" class="tabular-nums font-semibold text-ink">฿0</span></div>
       <div id="discountRow" class="flex justify-between text-xs text-forest hidden"><span>ส่วนลด Combo</span><span id="discountAmount" class="tabular-nums font-semibold">-฿10</span></div>
@@ -623,13 +547,11 @@
           <label class="block text-xs font-semibold mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
           <input id="custNote" type="text" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" placeholder="เช่น ฝากไว้ที่ป้อมยาม, โทรก่อนส่ง">
         </div>
-
         <div class="bg-beige/60 rounded-xl p-3.5 text-xs space-y-1">
           <div class="flex justify-between text-ink-soft"><span>ยอดสินค้า</span><span id="co-subtotal" class="font-semibold text-ink">฿0</span></div>
           <div class="flex justify-between text-ink-soft"><span>ค่าส่ง</span><span id="co-shipping" class="font-semibold">฿0</span></div>
           <div class="flex justify-between font-bold text-sm pt-1.5 border-t border-ink/10"><span>รวมทั้งหมด</span><span id="co-total" class="text-terra">฿0</span></div>
         </div>
-
         <button onclick="generateOrderAndShowQR()" class="w-full py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-md text-sm">
           ✅ ยืนยันคำสั่งซื้อ → ดู QR พร้อมเพย์
         </button>
@@ -648,7 +570,6 @@
         <div class="text-xs opacity-90">หมูอาบแดดไชยปราการ สูตรแม่อร</div>
         <h3 class="text-lg font-bold mt-0.5">🎉 บันทึกคำสั่งซื้อสำเร็จ!</h3>
       </div>
-
       <div class="p-4 space-y-3.5">
         <div class="flex justify-between items-center text-xs bg-white rounded-xl p-3 border border-ink/5">
           <div>
@@ -660,7 +581,6 @@
             <div id="qr-date" class="font-medium text-xs"></div>
           </div>
         </div>
-
         <div class="bg-white rounded-xl p-4 text-center border border-terra/20">
           <div class="text-xs text-ink-soft mb-2">สแกนชำระผ่าน PromptPay QR</div>
           <div id="qr-code-container" class="inline-block bg-white p-2 rounded-lg"></div>
@@ -670,7 +590,6 @@
             <button onclick="copyPromptPay()" class="ml-1.5 px-2 py-0.5 rounded bg-beige text-[11px] font-semibold hover:bg-terra hover:text-white transition">คัดลอกเบอร์</button>
           </div>
         </div>
-
         <div class="bg-white rounded-xl p-3.5 text-xs">
           <div class="font-semibold mb-2">📦 รายการสินค้า</div>
           <div id="qr-items" class="space-y-1"></div>
@@ -678,7 +597,6 @@
             <span>ยอดชำระสุทธิ</span><span id="qr-grand" class="text-terra">฿0</span>
           </div>
         </div>
-
         <div class="space-y-2 no-print">
           <a id="qr-line-btn" href="#" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-line text-white font-semibold hover:opacity-90 transition text-sm shadow-sm">
             <span>💬</span> <span>แจ้งออเดอร์ & แนบสลิปผ่าน LINE</span>
@@ -724,7 +642,7 @@
       </div>
       <div class="space-y-3">
         <input id="adminUser" type="text" placeholder="ชื่อผู้ใช้ (admin)" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra">
-        <input id="adminPass" type="password" placeholder="รหัสผ่าน (1234)" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" onkeydown="if(event.key==='Enter') doAdminLogin()">
+        <input id="adminPass" type="password" placeholder="รหัสผ่าน" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" onkeydown="if(event.key==='Enter') doAdminLogin()">
         <div id="loginError" class="text-xs text-red-600 hidden"></div>
         <button onclick="doAdminLogin()" class="w-full py-2.5 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition text-sm">เข้าสู่ระบบ</button>
         <button onclick="hideAdminLogin()" class="w-full py-1 text-xs text-ink-soft hover:text-ink">กลับหน้าร้าน</button>
@@ -733,7 +651,7 @@
   </div>
 </div>
 
-<!-- ================= ADMIN PANEL ================= -->
+<!-- ================= ADMIN PANEL (มีแท็บจัดการสต็อกสินค้า) ================= -->
 <div id="adminPanel" class="fixed inset-0 z-[90] hidden bg-cream overflow-auto no-print">
   <div class="sticky top-0 z-10 bg-ink text-cream px-4 sm:px-6 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
@@ -744,15 +662,15 @@
       <button onclick="doAdminLogout()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">ออกจากระบบ</button>
     </div>
   </div>
-
   <div class="bg-white border-b border-ink/10 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto flex gap-4 text-xs sm:text-sm font-semibold">
       <button onclick="switchTab('dashboard')" data-tab="dashboard" class="admin-tab py-3 border-b-2 border-terra text-terra">Dashboard</button>
+      <button onclick="switchTab('products_mgmt')" data-tab="products_mgmt" class="admin-tab py-3 border-b-2 border-transparent text-ink-soft hover:text-ink">📦 จัดการสินค้า & สต็อก</button>
       <button onclick="switchTab('orders')" data-tab="orders" class="admin-tab py-3 border-b-2 border-transparent text-ink-soft hover:text-ink">รายการออเดอร์</button>
     </div>
   </div>
-
   <div class="max-w-6xl mx-auto p-4 sm:p-6">
+    <!-- Tab 1: Dashboard -->
     <div id="tab-dashboard" class="admin-tab-content space-y-5">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-white p-4 rounded-xl shadow-sm border border-ink/5">
@@ -774,6 +692,16 @@
       </div>
     </div>
 
+    <!-- Tab 2: จัดการสถานะสินค้า (เปิด-ปิดการขาย) -->
+    <div id="tab-products_mgmt" class="admin-tab-content hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-ink/5">
+        <h3 class="font-bold text-base mb-1">📦 จัดการสถานะพร้อมจำหน่ายของสินค้า</h3>
+        <p class="text-xs text-ink-soft mb-4">เมื่อกดปิดสถานะ สินค้าบนหน้าเว็บจะแสดงว่า "สินค้าหมดชั่วคราว" และไม่สามารถกดสั่งซื้อได้ทันที</p>
+        <div id="adminProductList" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- Tab 3: รายการออเดอร์ -->
     <div id="tab-orders" class="admin-tab-content hidden">
       <div class="bg-white rounded-xl shadow-sm border border-ink/5 overflow-x-auto">
         <table class="admin-table w-full text-xs">
@@ -797,54 +725,72 @@ const SHOP = {
   adminPass: 'Just4you',
 };
 
-// ชี้พาธรูปภาพไปยังโฟลเดอร์ images/ สำหรับ GitHub Repository
-const PRODUCTS = [
+const DEFAULT_PRODUCTS = [
   {
     id: 'p1',
     name_th: 'หมูแดดเดียวสูตรแม่อร',
     name_en: 'Sun-Dried Pork (Mae Or Recipe)',
     cat_th: '⭐ สินค้าหลักยอดนิยม',
-    cat_en: '⭐ Best Seller',
     desc_th: 'เนื้อสะโพกหมูคัดพิเศษ มันน้อย นุ่มชุ่มฉ่ำ หมักซอสสูตรโบราณรสหวานเค็มกลมกล่อม ทอดง่าย สีสวย ไม่ฉุนเครื่องเทศ',
-    desc_en: 'Lean pork sirloin naturally sun-dried, fragrant with garlic & pepper.',
     price: 189,
     img: 'images/p1.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+    fallbackImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+    available: true
   },
   {
     id: 'p2',
     name_th: 'แคปหมูกรอบ',
     name_en: 'Crispy Pork Rinds',
     cat_th: '🥓 ของเคียงยอดฮิต',
-    cat_en: '🥓 Crispy Side',
     desc_th: 'กรอบฟู เค็มพอดี ไม่เหม็นหืน ทานคู่กับหมูแดดเดียวและน้ำพริก',
-    desc_en: 'Savory and super crunchy pork rinds.',
     price: 89,
     img: 'images/p2.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80'
+    fallbackImg: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80',
+    available: true
   },
   {
     id: 'p3',
     name_th: 'น้ำพริกกากหมู (200g)',
     name_en: 'Northern Chili Paste (200g)',
     cat_th: '🌶️ ซอสจิ้มรสเด็ด',
-    cat_en: '🌶️ Chili Paste',
     desc_th: 'สูตรเหนือแท้ กากหมูชิ้นโต คั่วพริกหอมๆ เผ็ดกำลังดี 200g',
-    desc_en: 'Northern chili paste with chunky crispy pork cracklings.',
     price: 129,
     img: 'images/p3.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'
+    fallbackImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
+    available: true
   },
 ];
 
+let PRODUCTS = [];
 let cart = {};
 let currentOrder = null;
 let bundleDiscount = 0;
+
+// โหลดข้อมูลสถานะสินค้าจาก localStorage
+function loadProducts() {
+  try {
+    const saved = localStorage.getItem('cp_products');
+    if (saved) {
+      PRODUCTS = JSON.parse(saved);
+    } else {
+      PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveProducts();
+    }
+  } catch(e) {
+    PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  }
+}
+
+function saveProducts() {
+  try { localStorage.setItem('cp_products', JSON.stringify(PRODUCTS)); }
+  catch(e) {}
+}
 
 function loadOrders() {
   try { return JSON.parse(localStorage.getItem('cp_orders') || '[]'); }
   catch(e) { return []; }
 }
+
 function saveOrders(orders) {
   try { localStorage.setItem('cp_orders', JSON.stringify(orders)); }
   catch(e) {}
@@ -863,15 +809,29 @@ function toggleMobileNav() {
   menu.classList.toggle('hidden');
 }
 
+/* ==================== RENDER STOREFRONT ==================== */
+function renderStorefront() {
+  renderBundles();
+  renderProducts();
+  updateCart();
+}
+
+// เรนเดอร์สินค้าพร้อมป้ายแจ้งสินค้าหมด
 function renderProducts() {
   const grid = document.getElementById('productGrid');
   if (!grid) return;
   grid.innerHTML = PRODUCTS.map(p => {
     const qty = cart[p.id] || 0;
+    const isAvail = p.available !== false;
     return `
-      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 flex flex-col justify-between hover:shadow-md transition">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 flex flex-col justify-between hover:shadow-md transition relative">
+        ${!isAvail ? `
+          <div class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-red-600/90 backdrop-blur-md text-white text-[11px] font-bold shadow-md">
+            ✕ สินค้าหมดชั่วคราว
+          </div>
+        ` : ''}
         <div>
-          <div class="aspect-[4/3] bg-beige relative overflow-hidden">
+          <div class="aspect-[4/3] bg-beige relative overflow-hidden ${!isAvail ? 'opacity-60 grayscale-[30%]' : ''}">
             <img src="${p.img}" onerror="this.src='${p.fallbackImg}'" alt="${p.name_th}" class="w-full h-full object-cover">
           </div>
           <div class="p-5">
@@ -883,7 +843,11 @@ function renderProducts() {
         <div class="p-5 pt-0">
           <div class="flex items-center justify-between pt-3 border-t border-ink/5">
             <span class="text-xl font-bold text-terra tabular-nums">฿${p.price}</span>
-            ${qty > 0 ? `
+            ${!isAvail ? `
+              <button disabled class="px-4 py-2 rounded-xl bg-gray-200 text-gray-400 text-xs font-semibold cursor-not-allowed">
+                สินค้าหมดชั่วคราว
+              </button>
+            ` : qty > 0 ? `
               <div class="flex items-center gap-2 bg-beige rounded-xl p-1">
                 <button onclick="changeQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white font-bold shadow-sm">−</button>
                 <span class="w-5 text-center font-bold text-xs">${qty}</span>
@@ -901,8 +865,107 @@ function renderProducts() {
   }).join('');
 }
 
+// ตรวจสอบความพร้อมของสินค้าในเซ็ตสุดคุ้ม
+function renderBundles() {
+  const container = document.getElementById('bundlesContainer');
+  if (!container) return;
+
+  const p1 = PRODUCTS.find(x => x.id === 'p1');
+  const p2 = PRODUCTS.find(x => x.id === 'p2');
+  const p3 = PRODUCTS.find(x => x.id === 'p3');
+
+  const trioAvailable = (p1 && p1.available !== false) && (p2 && p2.available !== false) && (p3 && p3.available !== false);
+  const pork3Available = p1 && p1.available !== false;
+
+  container.innerHTML = `
+    <!-- Bundle 1: เซ็ตครบเครื่องเมืองเหนือ -->
+    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border-2 border-terra/30 relative flex flex-col justify-between ${!trioAvailable ? 'opacity-75' : ''}">
+      <div class="absolute top-4 right-4 bg-terra text-white text-xs font-bold px-3 py-1 rounded-full">🔥 ลดคู่ ฿10 + ส่งฟรี</div>
+      <div>
+        <div class="text-xs font-semibold text-terra uppercase">เซ็ตที่ 1 · แนะนำที่สุด</div>
+        <h3 class="text-xl sm:text-2xl font-bold mt-1 text-ink">เซ็ตครบเครื่องเมืองเหนือ (3 ชิ้น)</h3>
+        <p class="text-sm text-ink-soft mt-1">ได้ครบทั้ง หมูแดดเดียว + แคปหมูกรอบ + น้ำพริกกากหมู อร่อยฟินครบสูตร</p>
+        <ul class="mt-4 space-y-2 text-sm bg-cream rounded-2xl p-4 border border-ink/5">
+          <li class="flex justify-between items-center">
+            <span>🍖 หมูแดดเดียวสูตรแม่อร × 1 แพ็ค</span>
+            <span class="font-mono text-ink-soft">${(p1 && p1.available === false) ? '<span class="text-red-500 text-xs">หมด</span>' : '฿189'}</span>
+          </li>
+          <li class="flex justify-between items-center">
+            <span>🥓 แคปหมูกรอบ × 1 ห่อ</span>
+            <span class="font-mono text-ink-soft">${(p2 && p2.available === false) ? '<span class="text-red-500 text-xs">หมด</span>' : '฿89'}</span>
+          </li>
+          <li class="flex justify-between items-center">
+            <span>🌶️ น้ำพริกกากหมู 200g × 1 กระปุก</span>
+            <span class="font-mono text-ink-soft">${(p3 && p3.available === false) ? '<span class="text-red-500 text-xs">หมด</span>' : '฿129'}</span>
+          </li>
+          <li class="flex justify-between items-center pt-2 border-t border-ink/10 text-forest font-semibold text-xs">
+            <span>✨ ลดพิเศษจับคู่ -฿10 + ส่งฟรีทั่วไทย (ประหยัด ฿50)</span>
+          </li>
+        </ul>
+      </div>
+      <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-xs text-ink-soft line-through">ปกติรวมส่ง ฿457</div>
+          <div class="text-2xl sm:text-3xl font-bold text-terra tabular-nums">฿397 <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full align-middle">ส่งฟรี</span></div>
+        </div>
+        ${trioAvailable ? `
+          <button onclick="addBundleSet('trio')" class="px-5 py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-md text-sm shrink-0">
+            + สั่งเซ็ตนี้เลย
+          </button>
+        ` : `
+          <button disabled class="px-4 py-2.5 rounded-xl bg-gray-200 text-gray-400 text-xs font-semibold cursor-not-allowed">
+            สินค้าในเซ็ตบางรายการหมด
+          </button>
+        `}
+      </div>
+    </div>
+
+    <!-- Bundle 2: เซ็ตตุนติดตู้เย็น -->
+    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-ink/10 relative flex flex-col justify-between ${!pork3Available ? 'opacity-75' : ''}">
+      <div class="absolute top-4 right-4 bg-ink text-cream text-xs font-bold px-3 py-1 rounded-full">👨‍👩‍👧‍👦 ประจำครอบครัว</div>
+      <div>
+        <div class="text-xs font-semibold text-ink-soft uppercase">เซ็ตที่ 2 · สำหรับคนรักหมูแดดเดียว</div>
+        <h3 class="text-xl sm:text-2xl font-bold mt-1 text-ink">เซ็ตตุนติดตู้เย็น (หมู 3 แพ็ค)</h3>
+        <p class="text-sm text-ink-soft mt-1">ตุนช่องแข็งไว้ทอดทานได้นาน 1-3 เดือน สะดวก รวดเร็ว อร่อยได้ทุกวัน</p>
+        <ul class="mt-4 space-y-2 text-sm bg-cream rounded-2xl p-4 border border-ink/5">
+          <li class="flex justify-between items-center">
+            <span>🍖 หมูแดดเดียวสูตรแม่อร × 3 แพ็ค</span>
+            <span class="font-mono text-ink-soft">${!pork3Available ? '<span class="text-red-500 text-xs">หมด</span>' : '฿567'}</span>
+          </li>
+          <li class="flex justify-between items-center"><span>❄️ ซีลสุญญากาศแยกทุกแพ็ค แบ่งทอดง่าย</span><span class="text-xs text-forest font-semibold">รวมในเซ็ต</span></li>
+          <li class="flex justify-between items-center pt-2 border-t border-ink/10 text-forest font-semibold text-xs">
+            <span>✨ ได้รับสิทธิ์ส่งฟรีทั่วไทยทันที (ประหยัดค่าส่ง ฿50)</span>
+          </li>
+        </ul>
+      </div>
+      <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-xs text-ink-soft line-through">ปกติรวมส่ง ฿617</div>
+          <div class="text-2xl sm:text-3xl font-bold text-ink tabular-nums">฿567 <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full align-middle">ส่งฟรี</span></div>
+        </div>
+        ${pork3Available ? `
+          <button onclick="addBundleSet('pork3')" class="px-5 py-3 rounded-xl bg-ink text-white font-semibold hover:bg-terra transition shadow-md text-sm shrink-0">
+            + สั่งเซ็ตนี้เลย
+          </button>
+        ` : `
+          <button disabled class="px-4 py-2.5 rounded-xl bg-gray-200 text-gray-400 text-xs font-semibold cursor-not-allowed">
+            หมูแดดเดียวหมดชั่วคราว
+          </button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== CART & PROMOTION LOGIC ==================== */
 function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p || p.available === false) {
+    showToast('ขออภัยครับ สินค้ารายการนี้หมดชั่วคราว', '⚠️');
+    return;
+  }
   cart[id] = (cart[id] || 0) + 1;
+  recalculateDiscounts();
   updateCart();
   renderProducts();
   showToast('เพิ่มสินค้าลงในตะกร้าแล้ว', '🛒');
@@ -911,11 +974,24 @@ function addToCart(id) {
 function changeQty(id, delta) {
   cart[id] = (cart[id] || 0) + delta;
   if (cart[id] <= 0) delete cart[id];
+  recalculateDiscounts();
   updateCart();
   renderProducts();
 }
 
-function cartCount() { return Object.values(cart).reduce((a,b) => a+b, 0); }
+function cartCount() {
+  return Object.values(cart).reduce((a,b) => a+b, 0);
+}
+
+function recalculateDiscounts() {
+  // หากมีหมูแดดเดียว และ น้ำพริกกากหมู ในตะกร้า จะได้รับส่วนลดจับคู่ ฿10
+  if (cart['p1'] > 0 && cart['p3'] > 0) {
+    bundleDiscount = 10;
+  } else {
+    bundleDiscount = 0;
+  }
+}
+
 function cartSubtotal() {
   const sum = Object.entries(cart).reduce((s,[id,q]) => {
     const p = PRODUCTS.find(x => x.id === id);
@@ -923,6 +999,7 @@ function cartSubtotal() {
   }, 0);
   return Math.max(0, sum - bundleDiscount);
 }
+
 function shippingFee() {
   const sub = cartSubtotal();
   const count = cartCount();
@@ -957,8 +1034,8 @@ function updateCart() {
       return `
         <div class="flex items-center justify-between p-2.5 bg-white rounded-xl border border-ink/5 text-xs">
           <div>
-            <div class="font-bold text-ink">${p.name_th}</div>
-            <div class="text-terra">฿${p.price} × ${qty}</div>
+            <div class="font-bold text-ink">${p ? p.name_th : id}</div>
+            <div class="text-terra">฿${p ? p.price : 0} × ${qty}</div>
           </div>
           <div class="flex items-center gap-1.5 bg-beige rounded-lg p-1">
             <button onclick="changeQty('${id}', -1)" class="w-6 h-6 rounded bg-white font-bold">−</button>
@@ -969,8 +1046,9 @@ function updateCart() {
       `;
     }).join('');
 
-    // Cross-sell check
-    if (cart['p1'] > 0 && !cart['p3']) {
+    // Cross-sell check (ถ้าน้ำพริกยังพร้อมขาย และยังไม่มีในตะกร้า)
+    const p3 = PRODUCTS.find(x => x.id === 'p3');
+    if (cart['p1'] > 0 && !cart['p3'] && p3 && p3.available !== false) {
       document.getElementById('crossSellBanner').classList.remove('hidden');
     } else {
       document.getElementById('crossSellBanner').classList.add('hidden');
@@ -978,6 +1056,13 @@ function updateCart() {
   }
 
   document.getElementById('subtotal').textContent = '฿' + sub.toLocaleString();
+  if (bundleDiscount > 0) {
+    document.getElementById('discountRow').classList.remove('hidden');
+    document.getElementById('discountAmount').textContent = '-฿' + bundleDiscount;
+  } else {
+    document.getElementById('discountRow').classList.add('hidden');
+  }
+
   document.getElementById('shipping').textContent = ship === 0 && count > 0 ? 'ฟรี' : '฿' + ship;
   document.getElementById('grandTotal').textContent = '฿' + grand.toLocaleString();
   document.getElementById('checkoutBtn').disabled = count === 0;
@@ -1007,10 +1092,10 @@ function addBundleSet(type) {
     cart['p1'] = (cart['p1'] || 0) + 1;
     cart['p2'] = (cart['p2'] || 0) + 1;
     cart['p3'] = (cart['p3'] || 0) + 1;
-    bundleDiscount = 10;
   } else if (type === 'pork3') {
     cart['p1'] = (cart['p1'] || 0) + 3;
   }
+  recalculateDiscounts();
   updateCart();
   renderProducts();
   openCart();
@@ -1018,8 +1103,13 @@ function addBundleSet(type) {
 }
 
 function addCombo() {
+  const p3 = PRODUCTS.find(x => x.id === 'p3');
+  if (!p3 || p3.available === false) {
+    showToast('ขออภัยครับ น้ำพริกกากหมูหมดชั่วคราว', '⚠️');
+    return;
+  }
   cart['p3'] = (cart['p3'] || 0) + 1;
-  bundleDiscount = 10;
+  recalculateDiscounts();
   updateCart();
   renderProducts();
   showToast('เพิ่มน้ำพริกกากหมูพร้อมส่วนลด ฿10 แล้ว', '🌶️');
@@ -1027,6 +1117,7 @@ function addCombo() {
 
 function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
 function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+
 function openCheckout() {
   closeCart();
   const sub = cartSubtotal(), ship = shippingFee();
@@ -1035,6 +1126,7 @@ function openCheckout() {
   document.getElementById('co-total').textContent = '฿' + (sub + ship).toLocaleString();
   document.getElementById('checkoutModal').classList.remove('hidden');
 }
+
 function closeCheckout() { document.getElementById('checkoutModal').classList.add('hidden'); }
 
 function generateOrderAndShowQR() {
@@ -1075,7 +1167,6 @@ function generateOrderAndShowQR() {
   document.getElementById('qr-grand').textContent = '฿' + grand.toLocaleString();
   document.getElementById('qr-promptpay').textContent = SHOP.promptpayId;
   document.getElementById('qr-code-container').innerHTML = `<img src="https://promptpay.io/${SHOP.promptpayId}/${grand}.png" style="width:180px;height:180px;display:block;margin:0 auto;">`;
-
   document.getElementById('qr-items').innerHTML = items.map(i => `
     <div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span>฿${i.total}</span></div>
   `).join('');
@@ -1083,10 +1174,12 @@ function generateOrderAndShowQR() {
   let lineMsg = `🛒 Order #${orderId}\n📅 ${dateTimeStr}\n\n📦 สินค้า:\n`;
   items.forEach(i => lineMsg += `• ${i.name} ×${i.qty} = ฿${i.total}\n`);
   lineMsg += `\n💰 ยอดสุทธิ: ฿${grand}\n\n🚚 จัดส่งที่:\n${name}\n${phone}\n${address}\n${note ? 'หมายเหตุ: ' + note : ''}`;
+
   document.getElementById('qr-line-btn').href = `https://line.me/R/oaMessage/${SHOP.lineId}/?${encodeURIComponent(lineMsg)}`;
 
   closeCheckout();
   document.getElementById('qrModal').classList.remove('hidden');
+
   cart = {};
   bundleDiscount = 0;
   updateCart();
@@ -1094,15 +1187,18 @@ function generateOrderAndShowQR() {
 }
 
 function closeQR() { document.getElementById('qrModal').classList.add('hidden'); }
+
 function copyPromptPay() {
   navigator.clipboard?.writeText(SHOP.promptpayId);
   showToast(`คัดลอกเบอร์พร้อมเพย์แล้ว`, '📋');
 }
+
 function copyOrderText(id) {
   const txt = document.getElementById(id).textContent.replace('#','');
   navigator.clipboard?.writeText(txt);
   showToast(`คัดลอกเลขออเดอร์ ${txt} แล้ว`, '📋');
 }
+
 function copyOrderSummary() {
   if (!currentOrder) return;
   const o = currentOrder;
@@ -1147,9 +1243,10 @@ setInterval(() => {
   slides[slideIdx].classList.add('opacity-100', 'z-10');
 }, 4500);
 
-// Admin Functions
+/* ==================== ADMIN SYSTEM ==================== */
 function showAdminLogin() { document.getElementById('adminLogin').classList.remove('hidden'); }
 function hideAdminLogin() { document.getElementById('adminLogin').classList.add('hidden'); }
+
 function doAdminLogin() {
   const u = document.getElementById('adminUser').value.trim();
   const p = document.getElementById('adminPass').value;
@@ -1162,7 +1259,9 @@ function doAdminLogin() {
     document.getElementById('loginError').classList.remove('hidden');
   }
 }
+
 function doAdminLogout() { document.getElementById('adminPanel').classList.add('hidden'); }
+
 function switchTab(t) {
   document.querySelectorAll('.admin-tab').forEach(b => {
     b.classList.remove('border-terra', 'text-terra');
@@ -1173,6 +1272,7 @@ function switchTab(t) {
   document.getElementById('tab-' + t).classList.remove('hidden');
   renderAdmin();
 }
+
 function renderAdmin() {
   const orders = loadOrders();
   document.getElementById('stat-total').textContent = orders.length;
@@ -1180,6 +1280,10 @@ function renderAdmin() {
   document.getElementById('stat-paid').textContent = orders.filter(o => o.status === 'paid').length;
   document.getElementById('stat-revenue').textContent = '฿' + orders.reduce((s,o) => s + o.grand, 0).toLocaleString();
 
+  // Tab: Products Stock Management
+  renderAdminProducts();
+
+  // Tab: Orders List
   const body = document.getElementById('ordersBody');
   if (orders.length === 0) {
     body.innerHTML = '';
@@ -1199,9 +1303,65 @@ function renderAdmin() {
   }
 }
 
+// จัดการเปิด-ปิดสินค้าในหลังบ้าน
+function renderAdminProducts() {
+  const container = document.getElementById('adminProductList');
+  if (!container) return;
+  container.innerHTML = PRODUCTS.map(p => {
+    const isAvail = p.available !== false;
+    return `
+      <div class="flex items-center justify-between p-3.5 bg-cream rounded-xl border border-ink/10 text-xs">
+        <div class="flex items-center gap-3">
+          <img src="${p.img}" onerror="this.src='${p.fallbackImg}'" class="w-12 h-12 rounded-lg object-cover">
+          <div>
+            <div class="font-bold text-sm text-ink">${p.name_th}</div>
+            <div class="text-ink-soft">ราคา ฿${p.price}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="font-semibold ${isAvail ? 'text-forest' : 'text-red-500'}">
+            ${isAvail ? '● พร้อมจำหน่าย' : '○ ปิดการจำหน่าย (สินค้าหมด)'}
+          </span>
+          <button onclick="toggleProductAvailability('${p.id}')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold ${isAvail ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-forest text-white hover:opacity-90'} transition">
+            ${isAvail ? 'กดเพื่อปิดจำหน่าย' : 'กดเพื่อเปิดจำหน่าย'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleProductAvailability(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  p.available = (p.available === false) ? true : false;
+  saveProducts();
+  renderAdminProducts();
+  renderStorefront();
+  showToast(`อัปเดตสถานะของ "${p.name_th}" แล้ว`, '📦');
+}
+
+function exportCSV() {
+  const orders = loadOrders();
+  if (orders.length === 0) {
+    showToast('ยังไม่มีข้อมูลออเดอร์', '⚠️');
+    return;
+  }
+  let csv = 'OrderID,Date,Name,Phone,Total,Status\n';
+  orders.forEach(o => {
+    csv += `"${o.orderId}","${o.dateTimeStr}","${o.name}","${o.phone}","${o.grand}","${o.status}"\n`;
+  });
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'orders.csv';
+  a.click();
+}
+
+/* ==================== INIT ==================== */
 document.addEventListener('DOMContentLoaded', () => {
-  renderProducts();
-  updateCart();
+  loadProducts();
+  renderStorefront();
 });
 </script>
 </body>
