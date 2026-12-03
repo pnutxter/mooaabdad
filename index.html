@@ -1,1198 +1,1733 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>หมูอาบแดดไชยปราการ | หมูแดดเดียวเชียงใหม่ สูตรแม่อร</title>
-<meta name="description" content="หมูอาบแดดไชยปราการ สูตรแม่อร ทำสดจากครัวไม้กลางหุบเขาไชยปราการ จ.เชียงใหม่ ตากแดดธรรมชาติ ไม่ใส่สารกันบูด ส่งตรงถึงบ้านคุณ">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หมูอาบแดด สูตรเจ๊อร | หมูแดดเดียวโฮมเมด ครัวบ้านไม้กลางหุบเขา</title>
+  <meta name="description" content="หมูอาบแดด สูตรเจ๊อร ทำสดจากครัวไม้หลังเล็กกลางหุบเขา ตากแดดธรรมชาติยามเช้า ไร้สารกันบูด นุ่มชุ่มฉ่ำ อร่อยกลมกล่อม ทานง่าย">
+  
+  <!-- Open Graph / Facebook / LINE Share -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="about:invalid#zPythonSafez">
+  <meta property="og:title" content="หมูอาบแดด สูตรเจ๊อร | หมูแดดเดียวโฮมเมด ครัวบ้านไม้กลางหุบเขา">
+  <meta property="og:description" content="หมูอาบแดดสูตรเจ๊อร ทำสดใหม่หอมกรุ่นจากครัวบ้านไม้ท่ามกลางสายหมอกและไอแดดยามเช้า นุ่มชุ่มฉ่ำ อร่อยจนต้องบอกต่อ">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80">
 
-<!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: IBM Plex Sans Thai & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- มาตรฐาน Google Fonts: Inter + IBM Plex Sans Thai (ฟอนต์มาตรฐานโมเดิร์น อ่านง่ายทุกขนาดหน้าจอ) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          cream: '#FAF7F2',
-          beige: '#F0EBE3',
-          'beige-dark': '#E5DED4',
-          ink: '#2B231B',
-          'ink-soft': '#6E6255',
-          terra: '#B8552E',
-          'terra-dark': '#9A4321',
-          'terra-light': '#F8EFEA',
-          forest: '#2E6945',
-          line: '#06C755',
-        },
-        fontFamily: {
-          sans: ['"IBM Plex Sans Thai"', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-          mono: ['"IBM Plex Mono"', 'monospace'],
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#b45309', // Warm amber / terracotta
+              600: '#92400e',
+              700: '#78350f',
+            },
+            cozy: {
+              bg: '#fdfaf6',
+              surface: '#ffffff',
+              border: '#ebdcc9',
+              text: '#1c1917',
+              muted: '#78716c',
+              accent: '#16a34a', // LINE Green
+              accentHover: '#15803d'
+            }
+          },
+          fontFamily: {
+            sans: ['IBM Plex Sans Thai', 'Inter', 'sans-serif'],
+          }
         }
       }
     }
-  }
-</script>
+  </script>
 
-<style>
-  * { box-sizing: border-box; }
-  body {
-    font-family: 'IBM Plex Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
-    color: #2B231B;
-    background-color: #FAF7F2;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  .modal-backdrop { backdrop-filter: blur(5px); }
-  .cart-list::-webkit-scrollbar { width: 5px; }
-  .cart-list::-webkit-scrollbar-thumb { background: #D5CBBF; border-radius: 4px; }
-  .admin-table th { font-weight: 600; text-align: left; padding: 12px; background: #FAF7F2; }
-  .admin-table td { padding: 12px; border-top: 1px solid rgba(43,35,27,0.08); vertical-align: middle; }
-
-  @keyframes pulse-dot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.6); opacity: 0.45; }
-  }
-  .live-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
-
-  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.25s ease; }
-  .faq-item.open .faq-answer { max-height: 380px; }
-  .faq-item.open .faq-chevron { transform: rotate(180deg); }
-
-  @media print {
-    body * { visibility: hidden !important; }
-    .print-area, .print-area * { visibility: visible !important; }
-    .print-area {
-      position: absolute; left: 0; top: 0; width: 100%;
-      background: white !important; padding: 20px; display: block !important;
+  <style>
+    :root {
+      --brand: #b45309;
+      --brand-hover: #92400e;
+      --bg: #fdfaf6;
+      --surface: #ffffff;
+      --border: #ebdcc9;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --radius: 16px;
     }
-    .no-print { display: none !important; }
-    @page { margin: 10mm; }
-  }
-</style>
-</head>
-<body class="bg-cream text-ink pb-16 sm:pb-0">
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+    /* Simple custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1e9df;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4c2ad;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bfae99;
+    }
+    
+    /* Animation for floating chat dot */
+    @keyframes pulse-custom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .animate-pulse-custom {
+      animation: pulse-custom 1.5s infinite;
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
 
-<!-- IN-PAGE TOAST -->
-<div id="appToast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[110] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300 no-print">
-  <div class="px-5 py-3 rounded-2xl shadow-xl bg-ink text-cream text-sm font-medium flex items-center gap-2.5 border border-white/10">
-    <span id="appToastIcon">✨</span>
-    <span id="appToastText"></span>
-  </div>
-</div>
-
-<!-- ================= STOREFRONT ================= -->
-<div id="storefront">
-
-<!-- ANNOUNCEMENT BAR -->
-<div class="bg-ink text-cream text-xs py-2 px-3 sm:px-4 no-print border-b border-white/10 w-full">
-  <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-    <div class="flex items-center gap-2 mx-auto sm:mx-0">
-      <span class="inline-block px-2 py-0.5 rounded bg-terra text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wide">🍃 ครัวบ้านไม้กลางหุบเขา</span>
-      <span class="text-[11px] sm:text-xs">🔥 ซื้อครบ 3 ชิ้น + ยอด ≥ ฿350 ส่งฟรีทั่วไทย!</span>
-    </div>
-    <div class="hidden md:flex items-center gap-3 text-[11px] text-cream/80">
-      <button onclick="openTrackOrderModal()" class="hover:text-white underline underline-offset-4 flex items-center gap-1">
-        <span>🔍</span> <span>เช็คสถานะออเดอร์</span>
-      </button>
-      <span>•</span>
-      <span>📦 ซีลสุญญากาศสดใหม่ เก็บได้นาน 1-3 เดือน</span>
-    </div>
-  </div>
-</div>
-
-<!-- NAVBAR -->
-<nav class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-ink/10 no-print">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-
-    <!-- Logo -->
-<a href="#" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group py-1">
-  <img src="images/logo.png" onerror="this.src='https://placehold.co/100x100/B8552E/ffffff?text=PORK'" alt="โลโก้หมูอาบแดด สูตรเจ๊อร" class="w-11 h-11 sm:w-14 sm:h-14 object-contain shrink-0 drop-shadow-md group-hover:scale-105 transition duration-300">
-  <div>
-    <div class="font-bold text-base sm:text-lg lg:text-xl tracking-tight text-ink leading-tight">หมูอาบแดด สูตรเจ๊อร</div>
-    <div class="text-[10px] sm:text-xs font-semibold text-terra mt-0.5">ครัวบ้านไม้กลางหุบเขา</div>
-  </div>
-</a>
-
-    <!-- Center Navigation Links (Desktop) -->
-<div class="hidden xl:flex items-center gap-6 text-sm font-medium text-ink-soft">
-  <a href="#bundles" class="hover:text-terra transition whitespace-nowrap flex items-center gap-1.5">
-    <span class="text-xs">🎁</span><span>เซ็ตสุดคุ้ม</span>
-  </a>
-  <a href="#products" class="hover:text-terra transition whitespace-nowrap">สินค้าทั้งหมด</a>
-  <a href="#cooking-guide" class="hover:text-terra transition whitespace-nowrap">วิธีทอดให้อร่อย</a>
-  <a href="#story" class="hover:text-terra transition whitespace-nowrap">เรื่องราวเจ๊อร</a>
-  <a href="#faq" class="hover:text-terra transition whitespace-nowrap">คำถามพบบ่อย</a>
-  <a href="#contact" class="hover:text-terra transition whitespace-nowrap">ติดต่อร้าน</a>
-</div>
-
-    <!-- Right Actions -->
-    <div class="flex items-center gap-2 shrink-0">
-      <button onclick="openTrackOrderModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-ink/10 hover:bg-beige transition text-xs font-semibold text-ink-soft hover:text-ink">
-        <span>🔍</span> <span>เช็คออเดอร์</span>
-      </button>
-
-      <a href="https://line.me/R/ti/p/~papa8128" target="_blank" rel="noopener" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-line text-white text-xs font-semibold hover:opacity-90 transition shadow-sm">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .269-.148.512-.39.628a.637.637 0 01-.279.063.618.618 0 01-.492-.244l-1.898-2.564v2.13a.634.634 0 01-.633.63.633.633 0 01-.63-.63V8.108c0-.269.148-.512.39-.628a.66.66 0 01.28-.064.612.612 0 01.49.244l1.9 2.568V8.108c0-.345.285-.63.63-.63.349 0 .63.285.63.63v4.771zM9.87 12.879a.634.634 0 01-.632.63.633.633 0 01-.63-.63V8.108a.63.63 0 011.262 0v4.771zm-2.433 0a.633.633 0 01-.633.63.633.633 0 01-.63-.63V8.75H4.42a.63.63 0 01-.63-.63c0-.346.281-.631.63-.631h3.385c.347 0 .628.285.628.63a.63.63 0 01-.627.631h-1.38v4.129zM21.727 5.85h-19.45A2.278 2.278 0 000 8.128v7.744c0 1.257 1.02 2.278 2.277 2.278h9.887l2.622 2.35a.622.622 0 001.042-.467v-1.883h5.899A2.278 2.278 0 0024 15.872V8.128c0-1.257-1.021-2.278-2.273-2.278z"/></svg>
-        <span>LINE</span>
-      </a>
-
-      <!-- Cart Button -->
-      <button onclick="openCart()" class="relative px-3.5 py-2 rounded-xl bg-terra text-white hover:bg-terra-dark transition flex items-center gap-1.5 font-semibold text-xs sm:text-sm shadow-sm shadow-terra/20">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-        <span class="hidden sm:inline">ตะกร้า</span>
-        <span id="cartBadge" class="min-w-[18px] h-4.5 px-1 rounded-full bg-white text-terra text-[11px] flex items-center justify-center font-bold hidden">0</span>
-      </button>
-
-      <!-- Admin Icon -->
-      <button onclick="showAdminLogin()" class="p-2 rounded-xl hover:bg-beige transition text-ink-soft hover:text-ink" title="Admin">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-      </button>
-
-      <!-- Mobile Menu Toggle -->
-      <button onclick="toggleMobileNav()" class="p-2 rounded-xl border border-ink/10 hover:bg-beige lg:hidden text-ink-soft" aria-label="Toggle Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
+  <!-- TOP BAR NEWS / MICRO-HEADER -->
+  <div class="bg-[#b45309] text-amber-50 text-center py-2 px-4 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 relative z-50">
+    <span>🏠 ครัวบ้านไม้กลางหุบเขา • รับลมหนาวและไอแดดยามเช้า</span>
+    <span class="hidden sm:inline-block">☀️</span>
+    <span class="bg-amber-100 text-[#b45309] px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold">สูตรเจ๊อรดั้งเดิม</span>
   </div>
 
-  <!-- Mobile Collapsible Menu -->
-  <div id="mobileNavMenu" class="hidden lg:hidden border-t border-ink/10 bg-cream px-4 py-4 space-y-3 text-sm font-medium">
-    <a href="#bundles" onclick="toggleMobileNav()" class="block py-1.5 text-ink hover:text-terra">🎁 เซ็ตสุดคุ้มส่งฟรี</a>
-    <a href="#products" onclick="toggleMobileNav()" class="block py-1.5 text-ink hover:text-terra">🍖 สินค้าทั้งหมด</a>
-    <a href="#cooking-guide" onclick="toggleMobileNav()" class="block py-1.5 text-ink hover:text-terra">🍳 วิธีทอดให้อร่อย</a>
-    <a href="#story" onclick="toggleMobileNav()" class="block py-1.5 text-ink hover:text-terra">🏡 เรื่องราวแม่อร</a>
-    <a href="#faq" onclick="toggleMobileNav()" class="block py-1.5 text-ink hover:text-terra">❓ คำถามพบบ่อย</a>
-    <a href="#contact" onclick="toggleMobileNav()" class="block py-1.5 text-ink hover:text-terra">📞 ติดต่อร้าน</a>
-  </div>
-</nav>
-
-<!-- HERO SECTION TEXT (ปรับขนาดพอดีสายตา ไม่ล้น ไม่รก) -->
-<div class="md:col-span-7 space-y-4">
-  <!-- Badge หัวเรื่อง -->
-  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terra/10 border border-terra/20 text-terra text-xs font-semibold">
-    <span>🏡</span>
-    <span>ครัวบ้านไม้กลางหุบเขา · รับลมหนาวและไอแดดยามเช้า</span>
-  </div>
-
-  <!-- หัวข้อหลัก ปรับขนาดกระชับ สบายตา -->
-  <div>
-    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-snug">
-      หมูอาบแดด สูตรเจ๊อร
-    </h1>
-    <div class="text-lg sm:text-xl lg:text-2xl font-semibold text-terra mt-1">
-      นุ่มฉ่ำ กลมกล่อม จากครัวไม้กลางหุบเขา
-    </div>
-  </div>
-
-  <!-- เนื้อหาบรรยาย ปรับระยะบรรทัดให้อ่านง่าย ไม่อึดอัด -->
-  <p class="text-xs sm:text-sm lg:text-base text-ink-soft leading-relaxed max-w-2xl font-normal">
-    ทำสดใหม่จากบ้านไม้หลังเล็กกลางหุบเขา คัดเนื้อสะโพกหมูมันน้อย หมักซอสสูตรเจ๊อร รสหวานเค็มละมุนกลมกล่อม ผึ่งลมหนาวและอาบแดดยามเช้า ไร้สารกันบูด ไม่ใส่กระเทียมและพริกไทย ทอดเพียง 3 นาที กลิ่นหอมฟุ้ง กรอบนอกนุ่มใน เด็กทานง่าย ผู้ใหญ่ติดใจ
-  </p>
-
-  <!-- จุดเด่น 3 ข้อ (Clean Pills) -->
-  <div class="pt-1 flex flex-wrap gap-2 text-xs">
-    <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm text-ink-soft">
-      <span class="text-terra">✔</span> เนื้อสะโพกล้วน นุ่มฉ่ำ
-    </span>
-    <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm text-ink-soft">
-      <span class="text-terra">✔</span> แดดยามเช้า ลมหนาวธรรมชาติ
-    </span>
-    <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm text-ink-soft">
-      <span class="text-terra">✔</span> ไร้สารกันบูด ซีลสุญญากาศ
-    </span>
-  </div>
-
-  <!-- ปุ่มกดสั่งซื้อ -->
-  <div class="pt-2 flex gap-3 flex-wrap items-center">
-    <a href="#bundles" class="px-5 py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-md shadow-terra/20 flex items-center gap-2 text-xs sm:text-sm">
-      <span>🎁</span> <span>เลือกเซ็ตสุดคุ้มส่งฟรี</span>
-    </a>
-    <a href="#products" class="px-4 py-3 rounded-xl bg-white border border-ink/15 text-ink font-semibold hover:bg-beige transition text-xs sm:text-sm">
-      ดูสินค้าทั้งหมด
-    </a>
-    <a href="https://line.me/R/ti/p/~papa8128" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-line/40 text-line font-medium hover:bg-line/10 transition text-xs sm:text-sm flex items-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-line"></span>
-      <span>LINE @papa8128</span>
-    </a>
-  </div>
-</div>
-
-    <!-- Hero Image Showcase (ชี้ไปที่โฟลเดอร์ images/hero1.jpg, hero2.jpg, hero3.jpg) -->
-    <div class="md:col-span-5 relative">
-      <div class="aspect-square rounded-3xl overflow-hidden shadow-xl bg-beige relative border-4 border-white">
-        <div class="hero-slide absolute inset-0 w-full h-full opacity-100 transition-opacity duration-1000 z-10">
-          <img src="images/hero1.jpg" onerror="this.src='https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'" alt="หมูแดดเดียวสูตรแม่อร" class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 text-white">
-            <span class="px-2.5 py-0.5 rounded-full bg-terra text-white text-[11px] font-bold uppercase tracking-wide">⭐ ขายดีอันดับ 1</span>
-            <div class="text-xl font-bold mt-1.5">หมูแดดเดียวสูตรแม่อร</div>
-            <p class="text-xs text-white/80 mt-0.5">นุ่ม หอมกระเทียมพริกไทย ทอดร้อนๆ อร่อยแบบกิ๋นลำแต้ๆ</p>
+  <!-- STICKY HEADER / NAVIGATION -->
+  <header class="sticky top-0 bg-white/90 backdrop-blur-md border-b border-cozy-border z-40 transition-all shadow-sm">
+    <div class="max-width-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- LOGO & BRAND NAME -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-50 rounded-full border border-amber-200 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform overflow-hidden">
+            <!-- Warm Sunrise & Cottage Art SVG Logo -->
+            <svg class="w-7 h-7 text-[#b45309]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              <path d="m19 12-7-5-7 5M19 12v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6"/>
+            </svg>
           </div>
-        </div>
-        <div class="hero-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 z-0">
-          <img src="images/hero2.jpg" onerror="this.src='https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80'" alt="แคปหมูกรอบ" class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 text-white">
-            <span class="px-2.5 py-0.5 rounded-full bg-yellow-500 text-ink text-[11px] font-bold uppercase tracking-wide">🥓 กรอบฟู ไม่เหม็นหืน</span>
-            <div class="text-xl font-bold mt-1.5">แคปหมูกรอบ ทอดสดใหม่</div>
-            <p class="text-xs text-white/80 mt-0.5">เคี้ยวเพลิน ทานคู่หมูแดดเดียวหรือน้ำพริกกากหมู</p>
-          </div>
-        </div>
-        <div class="hero-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 z-0">
-          <img src="images/hero3.jpg" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'" alt="น้ำพริกกากหมู" class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 text-white">
-            <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold uppercase tracking-wide">🌶️ แซ่บถึงเครื่องเมืองเหนือ</span>
-            <div class="text-xl font-bold mt-1.5">น้ำพริกกากหมู (200g)</div>
-            <p class="text-xs text-white/80 mt-0.5">กากหมูชิ้นโต คั่วพริกหอมๆ เผ็ดกำลังดี คลุกข้าวสวยร้อนๆ</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE ACTIVITY BANNER -->
-<section class="px-4 sm:px-6 py-3.5 bg-beige/60 border-y border-ink/5">
-  <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-4 sm:gap-8">
-    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white shadow-sm border border-ink/5 text-xs sm:text-sm">
-      <span class="relative flex h-2.5 w-2.5">
-        <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
-      </span>
-      <span class="text-ink-soft">กำลังเลือกชมสินค้าอยู่</span>
-      <span id="liveCounter" class="font-bold text-terra tabular-nums text-base">28</span>
-      <span class="text-ink-soft">คน</span>
-    </div>
-
-    <div class="hidden sm:flex items-center gap-6 text-xs sm:text-sm font-medium text-ink-soft">
-      <span>✨ ตากแดดธรรมชาติ</span>
-      <span>🌿 ปลอดสารกันบูด 100%</span>
-      <span>🚚 3 ชิ้น + ฿350 ส่งฟรี</span>
-      <span>💬 ปรึกษาได้ตลอดที่ LINE</span>
-    </div>
-  </div>
-</section>
-
-<!-- VALUE BUNDLES SECTION -->
-<section id="bundles" class="px-4 sm:px-6 py-14">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-terra text-white text-xs font-bold tracking-wide uppercase mb-2">🎁 โปรจับคู่ขายดี</span>
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">เซ็ตอิ่มคุ้ม ส่งฟรีถึงบ้านในคลิกเดียว</h2>
-      <p class="text-ink-soft mt-1.5 text-sm sm:text-base">เข้าเกณฑ์ส่งฟรีทันที (ครบ 3 ชิ้น และยอด ≥ ฿350) ประหยัดค่าส่ง ฿50 ทันที!</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-      <!-- Bundle 1 -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border-2 border-terra/30 relative flex flex-col justify-between">
-        <div class="absolute top-4 right-4 bg-terra text-white text-xs font-bold px-3 py-1 rounded-full">🔥 ลดคู่ ฿10 + ส่งฟรี</div>
-        <div>
-          <div class="text-xs font-semibold text-terra uppercase">เซ็ตที่ 1 · แนะนำที่สุด</div>
-          <h3 class="text-xl sm:text-2xl font-bold mt-1 text-ink">เซ็ตครบเครื่องเมืองเหนือ (3 ชิ้น)</h3>
-          <p class="text-sm text-ink-soft mt-1">ได้ครบทั้ง หมูแดดเดียว + แคปหมูกรอบ + น้ำพริกกากหมู อร่อยฟินครบสูตร</p>
-
-          <ul class="mt-4 space-y-2 text-sm bg-cream rounded-2xl p-4 border border-ink/5">
-            <li class="flex justify-between items-center"><span>🍖 หมูแดดเดียวสูตรแม่อร × 1 แพ็ค</span><span class="font-mono text-ink-soft">฿189</span></li>
-            <li class="flex justify-between items-center"><span>🥓 แคปหมูกรอบ × 1 ห่อ</span><span class="font-mono text-ink-soft">฿89</span></li>
-            <li class="flex justify-between items-center"><span>🌶️ น้ำพริกกากหมู 200g × 1 กระปุก</span><span class="font-mono text-ink-soft">฿129</span></li>
-            <li class="flex justify-between items-center pt-2 border-t border-ink/10 text-forest font-semibold text-xs">
-              <span>✨ ลดพิเศษจับคู่ -฿10 + ส่งฟรีทั่วไทย (ประหยัด ฿50)</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-4">
           <div>
-            <div class="text-xs text-ink-soft line-through">ปกติรวมส่ง ฿457</div>
-            <div class="text-2xl sm:text-3xl font-bold text-terra tabular-nums">฿397 <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full align-middle">ส่งฟรี</span></div>
+            <span class="block text-lg sm:text-xl font-bold tracking-tight text-[#b45309] leading-tight">หมูอาบแดด สูตรเจ๊อร</span>
+            <span class="block text-[10px] sm:text-xs text-cozy-muted font-medium">ครัวบ้านไม้กลางหุบเขา</span>
           </div>
-          <button onclick="addBundleSet('trio')" class="px-5 py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-md text-sm shrink-0">
-            + สั่งเซ็ตนี้เลย
+        </a>
+
+        <!-- DESKTOP MENU LINKS -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-cozy-text">
+          <a href="#bundles" class="hover:text-brand-500 transition-colors py-2">🎁 เซ็ตสุดคุ้ม</a>
+          <a href="#products" class="hover:text-brand-500 transition-colors py-2">✨ สินค้าทั้งหมด</a>
+          <a href="#guide" class="hover:text-brand-500 transition-colors py-2">🍳 วิธีทอดให้อร่อย</a>
+          <a href="#story" class="hover:text-brand-500 transition-colors py-2">🏡 เรื่องราวเจ๊อร</a>
+          <a href="#faq" class="hover:text-brand-500 transition-colors py-2">💬 คำถามพบบ่อย</a>
+          <a href="#contact" class="hover:text-brand-500 transition-colors py-2">📞 ติดต่อร้าน</a>
+        </nav>
+
+        <!-- UTILITY BUTTONS (CART / ADMIN / SYSTEM) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- Quick Admin Panel Toggle Button -->
+          <button onclick="toggleAdminPanel()" class="text-xs bg-stone-100 hover:bg-stone-200 text-cozy-muted hover:text-cozy-text px-2.5 py-1.5 rounded-lg border border-stone-200 flex items-center gap-1.5 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="hidden sm:inline">ระบบหลังบ้าน</span>
           </button>
-        </div>
-      </div>
 
-      <!-- Bundle 2 -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-ink/10 relative flex flex-col justify-between">
-        <div class="absolute top-4 right-4 bg-ink text-cream text-xs font-bold px-3 py-1 rounded-full">👨‍👩‍👧‍👦 ประจำครอบครัว</div>
-        <div>
-          <div class="text-xs font-semibold text-ink-soft uppercase">เซ็ตที่ 2 · สำหรับคนรักหมูแดดเดียว</div>
-          <h3 class="text-xl sm:text-2xl font-bold mt-1 text-ink">เซ็ตตุนติดตู้เย็น (หมู 3 แพ็ค)</h3>
-          <p class="text-sm text-ink-soft mt-1">ตุนช่องแข็งไว้ทอดทานได้นาน 1-3 เดือน สะดวก รวดเร็ว อร่อยได้ทุกวัน</p>
-
-          <ul class="mt-4 space-y-2 text-sm bg-cream rounded-2xl p-4 border border-ink/5">
-            <li class="flex justify-between items-center"><span>🍖 หมูแดดเดียวสูตรแม่อร × 3 แพ็ค</span><span class="font-mono text-ink-soft">฿567</span></li>
-            <li class="flex justify-between items-center"><span>❄️ ซีลสุญญากาศแยกทุกแพ็ค แบ่งทอดง่าย</span><span class="text-xs text-forest font-semibold">รวมในเซ็ต</span></li>
-            <li class="flex justify-between items-center pt-2 border-t border-ink/10 text-forest font-semibold text-xs">
-              <span>✨ ได้รับสิทธิ์ส่งฟรีทั่วไทยทันที (ประหยัดค่าส่ง ฿50)</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-4">
-          <div>
-            <div class="text-xs text-ink-soft line-through">ปกติรวมส่ง ฿617</div>
-            <div class="text-2xl sm:text-3xl font-bold text-ink tabular-nums">฿567 <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full align-middle">ส่งฟรี</span></div>
-          </div>
-          <button onclick="addBundleSet('pork3')" class="px-5 py-3 rounded-xl bg-ink text-white font-semibold hover:bg-terra transition shadow-md text-sm shrink-0">
-            + สั่งเซ็ตนี้เลย
+          <!-- Check Order Status Trigger -->
+          <button onclick="openOrderLookup()" class="text-xs bg-amber-50 hover:bg-amber-100 text-[#b45309] font-medium px-2.5 py-1.5 rounded-lg border border-amber-200 transition-all flex items-center gap-1">
+            🔍 <span>เช็คออเดอร์</span>
           </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- PRODUCTS CATALOG -->
-<section id="products" class="px-4 sm:px-6 py-14 bg-beige/40 border-t border-ink/5">
-  <div class="max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-terra">🍖 เมนูโฮมเมด</span>
-        <h2 class="text-2xl sm:text-3xl font-bold mt-1 text-ink">เลือกซื้อแยกตามใจชอบ</h2>
-      </div>
+          <!-- Shopping Cart Icon with Badge -->
+          <button onclick="toggleCartDrawer()" class="relative bg-[#b45309] hover:bg-[#92400e] text-white p-2 sm:px-4 sm:py-2 rounded-xl flex items-center gap-2 transition-all shadow-md active:scale-95" aria-label="ดูตะกร้าสินค้า">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline font-semibold text-sm">ตะกร้า</span>
+            <div id="cart-badge" class="absolute -top-1.5 -right-1.5 sm:relative sm:top-0 sm:right-0 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white sm:border-0 shadow-sm transition-all transform scale-100">0</div>
+          </button>
 
-      <!-- Live Free-Shipping Progress Bar on Storefront -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-terra/20 w-full md:w-96">
-        <div class="flex items-center justify-between text-xs mb-1.5 font-medium">
-          <span class="text-ink">🚚 โปรส่งฟรี (3 ชิ้น + ยอด ≥ ฿350)</span>
-          <span id="inlineShipCountText" class="font-mono font-bold text-terra">0/3 ชิ้น · ฿0/฿350</span>
-        </div>
-        <div class="w-full h-2.5 bg-beige rounded-full overflow-hidden">
-          <div id="inlineShipBar" class="h-full bg-gradient-to-r from-terra to-green-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          <!-- Hamburger Button for Mobile Menu -->
+          <button onclick="toggleMobileNav()" class="lg:hidden p-2 text-cozy-text hover:bg-amber-50 rounded-lg" aria-label="เปิดเมนู">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
         </div>
       </div>
     </div>
 
-    <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </div>
-</section>
-
-<!-- COOKING GUIDE SECTION -->
-<section id="cooking-guide" class="px-4 sm:px-6 py-14 bg-ink text-cream">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-terra/30 text-white text-xs font-bold tracking-wide uppercase mb-2">🍳 เคล็ดลับจากแม่อร</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-cream">วิธีทอดให้อร่อย นุ่มฉ่ำ ไม่เหนียว</h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-5">
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-terra/40 transition">
-        <div class="text-3xl mb-3">🍳</div>
-        <h3 class="text-lg font-bold text-cream">1. ทอดในกระทะ (แนะนำ)</h3>
-        <p class="text-xs text-cream/75 mt-2 leading-relaxed">
-          ตั้งน้ำมันไฟกลางค่อนอ่อน เมื่อน้ำมันเริ่มร้อนนำหมูลงทอด ใช้เวลาเพียง 2-3 นาที กลับด้านให้เหลืองทองสวยงามแล้วตักขึ้นทันที อย่าใช้ไฟแรงเพราะน้ำตาลปี๊บธรรมชาติจะไหม้ก่อน
-        </p>
-      </div>
-
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-terra/40 transition">
-        <div class="text-3xl mb-3">♨️</div>
-        <h3 class="text-lg font-bold text-cream">2. หม้อทอดไร้น้ำมัน</h3>
-        <p class="text-xs text-cream/75 mt-2 leading-relaxed">
-          ทาน้ำมันพืชบางๆ อบด้วยความร้อน 170°C ด้านแรก 5 นาที จากนั้นกลับด้านอบต่ออีก 3 นาที จะได้หมูแดดเดียวที่หอมกรุ่น นุ่มใน และไม่อมน้ำมัน
-        </p>
-      </div>
-
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-terra/40 transition">
-        <div class="text-3xl mb-3">❄️</div>
-        <h3 class="text-lg font-bold text-cream">3. วิธีเก็บรักษา</h3>
-        <p class="text-xs text-cream/75 mt-2 leading-relaxed">
-          เนื่องจากเราไม่ใส่สารกันบูด เมื่อได้รับแล้วควรแช่ตู้เย็นช่องธรรมดาเก็บได้ 7-10 วัน หรือเก็บในช่องฟรีซเซอร์ได้นาน 1-3 เดือน นำออกมาคลายเย็น 15 นาทีก่อนทอด
-        </p>
+    <!-- MOBILE MENU LINKS (COLLAPSIBLE) -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-cozy-border bg-white divide-y divide-stone-100 transition-all">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#bundles" onclick="toggleMobileNav()" class="block py-2 px-3 text-base font-medium rounded-lg text-cozy-text hover:bg-amber-50">🎁 เซ็ตสุดคุ้ม</a>
+        <a href="#products" onclick="toggleMobileNav()" class="block py-2 px-3 text-base font-medium rounded-lg text-cozy-text hover:bg-amber-50">✨ สินค้าทั้งหมด</a>
+        <a href="#guide" onclick="toggleMobileNav()" class="block py-2 px-3 text-base font-medium rounded-lg text-cozy-text hover:bg-amber-50">🍳 วิธีทอดให้อร่อย</a>
+        <a href="#story" onclick="toggleMobileNav()" class="block py-2 px-3 text-base font-medium rounded-lg text-cozy-text hover:bg-amber-50">🏡 เรื่องราวเจ๊อร</a>
+        <a href="#faq" onclick="toggleMobileNav()" class="block py-2 px-3 text-base font-medium rounded-lg text-cozy-text hover:bg-amber-50">💬 คำถามพบบ่อย</a>
+        <a href="#contact" onclick="toggleMobileNav()" class="block py-2 px-3 text-base font-medium rounded-lg text-cozy-text hover:bg-amber-50">📞 ติดต่อร้าน</a>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- BRAND STORY SECTION -->
-<section id="story" class="px-4 sm:px-6 py-12 sm:py-16 bg-cream w-full">
-  <div class="max-w-3xl mx-auto text-center">
-    <span class="inline-block px-3 py-1 rounded-full bg-terra/10 text-terra text-xs font-semibold mb-2">🏡 เรื่องราวของเรา</span>
-    <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-ink tracking-tight">จากบ้านไม้หลังเล็กกลางหุบเขา สู่ "หมูอาบแดด สูตรเจ๊อร"</h2>
-    <div class="mt-5 space-y-3.5 text-xs sm:text-sm text-ink-soft leading-relaxed text-justify sm:text-center font-normal">
-      <p>
-        ณ หมู่บ้านเล็กๆ ที่ซ่อนตัวอยู่ท่ามกลางหุบเขาและอากาศเย็นสบายตลอดทั้งปี มีบ้านไม้หลังน้อยที่ควันฟืนลอยกรุ่นพร้อมกลิ่นหอมของอาหารเสมอ ที่นั่นคือครัวของ <strong>"เจ๊อร"</strong> ผู้รักในการทำอาหารและพิถีพิถันกับทุกจานที่ทำให้คนในบ้านทาน
+  <!-- SELLER BACKSTAGE ADMIN CONTROL PANEL (COLLAPSIBLE / SIMULATOR) -->
+  <section id="admin-panel" class="hidden bg-stone-50 border-b border-cozy-border py-4 sm:py-6 relative transition-all">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚙️</span>
+          <h3 class="text-md sm:text-lg font-bold text-stone-800">ระบบหลังบ้านเจ๊อร (Admin Panel Simulator)</h3>
+        </div>
+        <button onclick="toggleAdminPanel()" class="text-stone-400 hover:text-stone-600 text-sm font-semibold">✕ ปิดหน้าต่างนี้</button>
+      </div>
+      <p class="text-xs sm:text-sm text-stone-600 mb-4">
+        เจ้าของร้านเจ๊อรสามารถใช้แผงควบคุมนี้ เพื่อ <strong class="text-[#b45309]">เปิด-ปิดสถานะสินค้าในสต็อก</strong> ได้ทันที เมื่อกดสลับสถานะ หน้าร้านจะสะท้อนการอัปเดตแบบเรียลไทม์ (จำลองพฤติกรรมหน้าร้านจริงเมื่อสินค้าหมดชั่วคราว)
       </p>
-      <p>
-        เมนูที่ขึ้นชื่อที่สุดของเจ๊อรคือ <strong>"หมูอาบแดด"</strong> ที่ทำเฉพาะวันแดดดีในยามเช้า แล่เนื้อสะโพกหมูมันน้อย คลุกเคล้าซอสหมักสูตรกลมกล่อมนัวละมุน แล้วนำไปเรียงบนกระด้งไม้ไผ่ ให้ลมหนาวและไอแดดอ่อนๆ ยามเช้าค่อยๆ ซับความชื้นออกไปทีละนิด จนผิวด้านนอกตึงสวย ล็อคความนุ่มชุ่มฉ่ำไว้ข้างใน ไม่ใส่กระเทียมหรือพริกไทย ทอดเมื่อไหร่ก็อร่อยถูกใจทั้งเด็กและผู้ใหญ่
-      </p>
-    </div>
-    <div class="mt-6 pt-5 border-t border-ink/10 text-xs text-ink-soft">
-      — ด้วยความตั้งใจและรอยยิ้ม จากครัวบ้านไม้เจ๊อร —
-    </div>
-  </div>
-</section>
-
-<!-- FAQ SECTION -->
-<section id="faq" class="px-4 sm:px-6 py-14 bg-beige/40 border-t border-ink/5">
-  <div class="max-w-3xl mx-auto">
-    <div class="text-center mb-8">
-      <span class="text-xs font-bold text-terra uppercase tracking-wider">❓ ข้อสงสัยยอดนิยม</span>
-      <h2 class="text-2xl sm:text-3xl font-bold mt-1 text-ink">คำถามที่พบบ่อย (FAQ)</h2>
-    </div>
-
-    <div class="space-y-3">
-      <div class="faq-item open bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-sm">
-        <button onclick="toggleFaq(this)" class="w-full px-5 py-3.5 text-left font-semibold text-sm flex items-center justify-between gap-3 hover:bg-beige/30 transition">
-          <span>1. ส่งต่างจังหวัด หมูแดดเดียวจะเสียไหม?</span>
-          <span class="faq-chevron text-terra transition-transform duration-300">▼</span>
-        </button>
-        <div class="faq-answer px-5">
-          <p class="pb-4 text-xs sm:text-sm text-ink-soft leading-relaxed">
-            ไม่เสียแน่นอนครับ เราตากแดดจนความชื้นพอเหมาะและซีลสุญญากาศแน่นหนาทุกแพ็คก่อนจัดส่ง ทนต่อสภาพอากาศระหว่างขนส่งได้สบาย และทางร้านมีนโยบายรับประกันเคลมใหม่ให้ฟรีทันทีหากเกิดความเสียหายระหว่างทางครับ
-          </p>
-        </div>
-      </div>
-
-      <div class="faq-item bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-sm">
-        <button onclick="toggleFaq(this)" class="w-full px-5 py-3.5 text-left font-semibold text-sm flex items-center justify-between gap-3 hover:bg-beige/30 transition">
-          <span>2. สั่งอย่างไรถึงจะได้ส่งฟรี?</span>
-          <span class="faq-chevron text-terra transition-transform duration-300">▼</span>
-        </button>
-        <div class="faq-answer px-5">
-          <p class="pb-4 text-xs sm:text-sm text-ink-soft leading-relaxed">
-            เพียงสั่งซื้อสินค้าชนิดใดก็ได้รวมกันตั้งแต่ 3 ชิ้นขึ้นไป และมียอดรวมตั้งแต่ ฿350 ขึ้นไป ระบบตะกร้าจะตัดค่าส่ง ฿50 ออกให้อัตโนมัติครับ หรือเลือกสั่งซื้อ "เซ็ตสุดคุ้ม" ด้านบนก็ได้รับสิทธิ์ส่งฟรีทันทีเช่นกันครับ
-          </p>
-        </div>
-      </div>
-
-      <div class="faq-item bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-sm">
-        <button onclick="toggleFaq(this)" class="w-full px-5 py-3.5 text-left font-semibold text-sm flex items-center justify-between gap-3 hover:bg-beige/30 transition">
-          <span>3. หมูแดดเดียวรสชาติเป็นอย่างไร เค็มหรือเผ็ดไหม?</span>
-          <span class="faq-chevron text-terra transition-transform duration-300">▼</span>
-        </button>
-        <div class="faq-answer px-5">
-          <p class="pb-4 text-xs sm:text-sm text-ink-soft leading-relaxed">
-            รสชาติกลมกล่อมหอมละมุนครับ เค็มหวานพอดีจากน้ำตาลปี๊บแท้ มีกลิ่นหอมกระเทียมพริกไทย ไม่เผ็ดและไม่เค็มจัด เด็กๆ และผู้สูงอายุทานได้สบายมากครับ
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT SECTION -->
-<section id="contact" class="px-4 sm:px-6 py-14 bg-cream">
-  <div class="max-w-4xl mx-auto">
-    <div class="text-center mb-8">
-      <h2 class="text-2xl sm:text-3xl font-bold text-ink">ติดต่อเรา & สั่งซื้อโดยตรง</h2>
-      <p class="text-xs sm:text-sm text-ink-soft mt-1">ยินดีให้บริการและตอบคำถามทุกวันครับ</p>
-    </div>
-
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-      <a href="https://line.me/R/ti/p/~papa8128" target="_blank" rel="noopener" class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 hover:border-line text-center transition group">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-[#06C755]/10 flex items-center justify-center mb-2 group-hover:scale-110 transition text-line">💬</div>
-        <div class="font-bold text-sm">LINE Official</div>
-        <div class="text-xs text-ink-soft mt-0.5">@papa8128</div>
-      </a>
-
-      <a href="https://www.facebook.com/papa8128" target="_blank" rel="noopener" class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 hover:border-blue-500 text-center transition group">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-blue-50 flex items-center justify-center mb-2 group-hover:scale-110 transition text-blue-600">📘</div>
-        <div class="font-bold text-sm">Facebook</div>
-        <div class="text-xs text-ink-soft mt-0.5">หมูอาบแดดไชยปราการ</div>
-      </a>
-
-      <a href="https://www.tiktok.com/@papa8128" target="_blank" rel="noopener" class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 hover:border-black text-center transition group">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-black/5 flex items-center justify-center mb-2 group-hover:scale-110 transition">🎵</div>
-        <div class="font-bold text-sm">TikTok</div>
-        <div class="text-xs text-ink-soft mt-0.5">@papa8128</div>
-      </a>
-
-      <div class="p-4 bg-white rounded-2xl shadow-sm border border-ink/5 text-center">
-        <div class="w-12 h-12 mx-auto rounded-xl bg-terra/10 flex items-center justify-center mb-2 text-terra text-xl">📞</div>
-        <div class="font-bold text-sm">เบอร์โทรศัพท์</div>
-        <div class="text-xs text-ink-soft mt-0.5 font-mono">094-694-4902</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="bg-ink text-cream py-10 sm:py-12 border-t border-white/10 text-xs text-cream/70 w-full">
-  <div class="max-w-4xl mx-auto px-4 text-center">
-    <div class="flex justify-center mb-3">
-      <img src="images/logo.png" onerror="this.src='https://placehold.co/100x100/B8552E/ffffff?text=PORK'" alt="โลโก้หมูอาบแดด สูตรเจ๊อร" class="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-full bg-cream/10 p-2 shadow-lg ring-2 ring-terra/40 hover:scale-105 transition duration-300">
-    </div>
-    <h4 class="font-bold text-lg sm:text-xl text-cream tracking-wide">หมูอาบแดด สูตรเจ๊อร</h4>
-    <p class="text-xs sm:text-sm text-cream/80 mt-1">ครัวบ้านไม้กลางหุบเขา · ตากแดดธรรมชาติ ไม่ใส่สารกันบูด</p>
-    <p class="text-[11px] sm:text-xs text-terra-light font-medium mt-1">📞 สั่งซื้อ / ติดต่อ: 094-694-4902 · LINE: @papa8128</p>
-    <div class="h-px w-20 bg-white/10 mx-auto my-4"></div>
-    <p class="text-[10px] sm:text-xs text-cream/50">© 2026 หมูอาบแดด สูตรเจ๊อร. สงวนลิขสิทธิ์</p>
-  </div>
-</footer>
-
-<!-- STICKY MOBILE BOTTOM BAR -->
-<div id="mobileStickyBar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-ink/10 p-3 sm:hidden flex items-center justify-between gap-3 shadow-lg no-print">
-  <div onclick="openCart()" class="flex items-center gap-2.5 cursor-pointer">
-    <div class="relative w-10 h-10 rounded-xl bg-terra/10 text-terra flex items-center justify-center font-bold">
-      🛒
-      <span id="mobileCartCount" class="absolute -top-1.5 -right-1.5 w-4.5 h-4.5 rounded-full bg-terra text-white text-[10px] flex items-center justify-center">0</span>
-    </div>
-    <div>
-      <div id="mobileCartTotal" class="font-bold text-ink text-sm tabular-nums">฿0</div>
-      <div id="mobileCartHint" class="text-[10px] text-terra font-medium truncate max-w-[150px]">3 ชิ้น + ฿350 ส่งฟรี</div>
-    </div>
-  </div>
-  <button onclick="openCart()" class="px-4 py-2.5 rounded-xl bg-terra text-white text-xs font-semibold hover:bg-terra-dark transition shadow-sm">
-    เปิดตะกร้า
-  </button>
-</div>
-
-<!-- ================= CART DRAWER ================= -->
-<div id="cartDrawer" class="fixed inset-0 z-50 hidden no-print">
-  <div class="absolute inset-0 bg-black/40 modal-backdrop" onclick="closeCart()"></div>
-  <div class="absolute right-0 top-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col">
-    <div class="flex items-center justify-between p-4 border-b border-ink/10 bg-white">
-      <h3 class="text-lg font-bold">🛒 ตะกร้าสินค้า</h3>
-      <button onclick="closeCart()" class="p-2 rounded-lg hover:bg-beige text-ink-soft">✕</button>
-    </div>
-
-    <div class="px-5 py-3 bg-beige/60 border-b border-ink/5">
-      <div class="flex justify-between text-xs font-medium mb-1">
-        <span class="text-ink">🚚 ความคืบหน้าส่งฟรี</span>
-        <span id="drawerShipPercent" class="text-terra font-bold">0%</span>
-      </div>
-      <div class="w-full h-2 bg-white rounded-full overflow-hidden">
-        <div id="drawerShipBar" class="h-full bg-gradient-to-r from-terra to-green-500 rounded-full transition-all duration-500" style="width:0%"></div>
-      </div>
-      <p id="shippingHint" class="text-xs text-terra mt-1.5 font-medium"></p>
-    </div>
-
-    <div id="cartItems" class="cart-list flex-1 overflow-y-auto p-4 space-y-3"></div>
-
-    <div id="crossSellBanner" class="hidden mx-4 mb-2 p-3.5 bg-yellow-50 border border-yellow-200 rounded-xl">
-      <div class="text-xs font-bold text-terra">🔥 รับส่วนลดจับคู่เพิ่ม ฿10!</div>
-      <p class="text-[11px] text-ink-soft mt-0.5">ซื้อคู่กับน้ำพริกกากหมู 200g อร่อยยิ่งขึ้น</p>
-      <button onclick="addCombo()" class="mt-2 w-full py-1.5 bg-terra text-white text-xs font-semibold rounded-lg hover:bg-terra-dark transition shadow-sm">
-        + เพิ่มน้ำพริกลด ฿10
-      </button>
-    </div>
-
-    <div class="p-4 border-t border-ink/10 bg-white space-y-2">
-      <div class="flex justify-between text-xs text-ink-soft"><span>ยอดสินค้า</span><span id="subtotal" class="tabular-nums font-semibold text-ink">฿0</span></div>
-      <div id="discountRow" class="flex justify-between text-xs text-forest hidden"><span>ส่วนลด Combo</span><span id="discountAmount" class="tabular-nums font-semibold">-฿10</span></div>
-      <div class="flex justify-between text-xs text-ink-soft"><span>ค่าจัดส่ง</span><span id="shipping" class="tabular-nums font-semibold">฿0</span></div>
-      <div class="flex justify-between text-base font-bold pt-2 border-t border-ink/10">
-        <span>ยอดรวมสุทธิ</span><span id="grandTotal" class="tabular-nums text-terra text-lg">฿0</span>
-      </div>
-      <button id="checkoutBtn" onclick="openCheckout()" class="w-full py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition disabled:opacity-40 disabled:cursor-not-allowed text-sm shadow-md" disabled>
-        ไปหน้าชำระเงิน →
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= CHECKOUT MODAL ================= -->
-<div id="checkoutModal" class="fixed inset-0 z-50 hidden no-print">
-  <div class="absolute inset-0 bg-black/50 modal-backdrop" onclick="closeCheckout()"></div>
-  <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
-    <div class="pointer-events-auto bg-cream w-full max-w-lg rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="sticky top-0 bg-cream flex items-center justify-between p-4 border-b border-ink/10 z-10">
-        <h3 class="text-lg font-bold">📝 ข้อมูลจัดส่งสินค้า</h3>
-        <button onclick="closeCheckout()" class="p-2 rounded-lg hover:bg-beige text-ink-soft">✕</button>
-      </div>
-      <div class="p-5 space-y-3.5">
-        <div id="checkoutErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">ชื่อ-นามสกุล ผู้รับ *</label>
-          <input id="custName" type="text" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" placeholder="เช่น สมชาย ใจดี">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">เบอร์โทรศัพท์ที่ติดต่อได้ *</label>
-          <input id="custPhone" type="tel" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" placeholder="08X-XXX-XXXX">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">ที่อยู่จัดส่งอย่างละเอียด *</label>
-          <textarea id="custAddress" rows="3" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" placeholder="บ้านเลขที่ / ถนน / ตำบล / อำเภอ / จังหวัด / รหัสไปรษณีย์"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
-          <input id="custNote" type="text" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" placeholder="เช่น ฝากไว้ที่ป้อมยาม, โทรก่อนส่ง">
-        </div>
-
-        <div class="bg-beige/60 rounded-xl p-3.5 text-xs space-y-1">
-          <div class="flex justify-between text-ink-soft"><span>ยอดสินค้า</span><span id="co-subtotal" class="font-semibold text-ink">฿0</span></div>
-          <div class="flex justify-between text-ink-soft"><span>ค่าส่ง</span><span id="co-shipping" class="font-semibold">฿0</span></div>
-          <div class="flex justify-between font-bold text-sm pt-1.5 border-t border-ink/10"><span>รวมทั้งหมด</span><span id="co-total" class="text-terra">฿0</span></div>
-        </div>
-
-        <button onclick="generateOrderAndShowQR()" class="w-full py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-md text-sm">
-          ✅ ยืนยันคำสั่งซื้อ → ดู QR พร้อมเพย์
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= QR RECEIPT MODAL ================= -->
-<div id="qrModal" class="fixed inset-0 z-[60] hidden">
-  <div class="absolute inset-0 bg-black/60 modal-backdrop no-print"></div>
-  <div class="absolute inset-0 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-cream w-full max-w-md rounded-2xl shadow-2xl my-auto overflow-hidden">
-      <div class="bg-gradient-to-r from-terra to-terra-dark text-white p-4 relative no-print">
-        <button onclick="closeQR()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-xs">✕</button>
-        <div class="text-xs opacity-90">หมูอาบแดดไชยปราการ สูตรแม่อร</div>
-        <h3 class="text-lg font-bold mt-0.5">🎉 บันทึกคำสั่งซื้อสำเร็จ!</h3>
-      </div>
-
-      <div class="p-4 space-y-3.5">
-        <div class="flex justify-between items-center text-xs bg-white rounded-xl p-3 border border-ink/5">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Stock toggle P1 -->
+        <div class="bg-white p-3.5 rounded-xl border border-stone-200 flex flex-col justify-between">
           <div>
-            <div class="text-ink-soft text-[11px]">เลขออเดอร์ (กดคัดลอก)</div>
-            <button onclick="copyOrderText('qr-orderid')" id="qr-orderid" class="font-mono font-bold text-terra hover:underline text-sm"></button>
+            <span class="text-xs font-semibold text-stone-400">สินค้าหลัก</span>
+            <h4 class="text-sm font-bold text-stone-800">หมูแดดเดียว (300g)</h4>
           </div>
-          <div class="text-right">
-            <div class="text-ink-soft text-[11px]">วันที่สั่งซื้อ</div>
-            <div id="qr-date" class="font-medium text-xs"></div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 text-center border border-terra/20">
-          <div class="text-xs text-ink-soft mb-2">สแกนชำระผ่าน PromptPay QR</div>
-          <div id="qr-code-container" class="inline-block bg-white p-2 rounded-lg"></div>
-          <div class="mt-2 text-2xl font-bold text-terra tabular-nums" id="qr-total">฿0</div>
-          <div class="text-xs text-ink-soft mt-1">
-            พร้อมเพย์: <span class="font-mono font-bold text-ink" id="qr-promptpay"></span>
-            <button onclick="copyPromptPay()" class="ml-1.5 px-2 py-0.5 rounded bg-beige text-[11px] font-semibold hover:bg-terra hover:text-white transition">คัดลอกเบอร์</button>
+          <div class="flex items-center justify-between mt-3">
+            <span id="admin-stock-status-p1" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700">พร้อมจำหน่าย</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-stock-p1" checked onchange="toggleStock('p1')" class="sr-only peer">
+              <div class="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:width-4 after:transition-all peer-checked:bg-green-600"></div>
+            </label>
           </div>
         </div>
-
-        <div class="bg-white rounded-xl p-3.5 text-xs">
-          <div class="font-semibold mb-2">📦 รายการสินค้า</div>
-          <div id="qr-items" class="space-y-1"></div>
-          <div class="mt-2 pt-2 border-t border-dashed border-ink/15 flex justify-between font-bold text-sm">
-            <span>ยอดชำระสุทธิ</span><span id="qr-grand" class="text-terra">฿0</span>
+        
+        <!-- Stock toggle P2 -->
+        <div class="bg-white p-3.5 rounded-xl border border-stone-200 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-stone-400">ของเคียง</span>
+            <h4 class="text-sm font-bold text-stone-800">แคปหมูกรอบ (100g)</h4>
+          </div>
+          <div class="flex items-center justify-between mt-3">
+            <span id="admin-stock-status-p2" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700">พร้อมจำหน่าย</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-stock-p2" checked onchange="toggleStock('p2')" class="sr-only peer">
+              <div class="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:width-4 after:transition-all peer-checked:bg-green-600"></div>
+            </label>
           </div>
         </div>
 
-        <div class="space-y-2 no-print">
-          <a id="qr-line-btn" href="#" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-line text-white font-semibold hover:opacity-90 transition text-sm shadow-sm">
-            <span>💬</span> <span>แจ้งออเดอร์ & แนบสลิปผ่าน LINE</span>
-          </a>
-          <button onclick="copyOrderSummary()" class="w-full py-2 rounded-xl bg-white border border-ink/15 text-xs font-semibold hover:bg-beige transition">
-            📋 คัดลอกสรุปรายการสั่งซื้อ
-          </button>
-          <button onclick="closeQR()" class="w-full py-1.5 text-xs text-ink-soft hover:text-ink">ปิดหน้าต่างนี้</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= TRACK ORDER MODAL ================= -->
-<div id="trackOrderModal" class="fixed inset-0 z-[75] hidden no-print">
-  <div class="absolute inset-0 bg-black/60 modal-backdrop" onclick="closeTrackOrderModal()"></div>
-  <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
-    <div class="pointer-events-auto bg-cream w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="bg-ink text-cream p-4 relative">
-        <button onclick="closeTrackOrderModal()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white text-xs">✕</button>
-        <h3 class="text-base font-bold">🔍 ตรวจสอบสถานะคำสั่งซื้อ & เลขพัสดุ</h3>
-      </div>
-      <div class="p-4 space-y-3 overflow-y-auto">
-        <div class="flex gap-2">
-          <input id="trackInput" type="text" placeholder="กรอกเลขออเดอร์ (CP...) หรือเบอร์โทร..." onkeydown="if(event.key==='Enter') searchCustomerOrder()" class="flex-1 px-3.5 py-2 rounded-xl border border-ink/15 bg-white text-xs sm:text-sm focus:outline-none focus:border-terra">
-          <button onclick="searchCustomerOrder()" class="px-4 py-2 rounded-xl bg-terra text-white text-xs sm:text-sm font-semibold hover:bg-terra-dark transition">ค้นหา</button>
-        </div>
-        <div id="trackResultArea" class="space-y-2"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= ADMIN LOGIN ================= -->
-<div id="adminLogin" class="fixed inset-0 z-[100] hidden bg-ink/95 modal-backdrop no-print">
-  <div class="absolute inset-0 flex items-center justify-center p-4">
-    <div class="bg-cream w-full max-w-sm rounded-2xl shadow-2xl p-6">
-      <div class="text-center mb-5">
-        <div class="text-4xl mb-1">🔐</div>
-        <h2 class="text-xl font-bold">ระบบหลังบ้าน</h2>
-        <p class="text-xs text-ink-soft">สำหรับเจ้าของร้านหมูอาบแดดไชยปราการ</p>
-      </div>
-      <div class="space-y-3">
-        <input id="adminUser" type="text" placeholder="ชื่อผู้ใช้ (admin)" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra">
-        <input id="adminPass" type="password" placeholder="รหัสผ่าน (1234)" class="w-full px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-sm focus:outline-none focus:border-terra" onkeydown="if(event.key==='Enter') doAdminLogin()">
-        <div id="loginError" class="text-xs text-red-600 hidden"></div>
-        <button onclick="doAdminLogin()" class="w-full py-2.5 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition text-sm">เข้าสู่ระบบ</button>
-        <button onclick="hideAdminLogin()" class="w-full py-1 text-xs text-ink-soft hover:text-ink">กลับหน้าร้าน</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= ADMIN PANEL ================= -->
-<div id="adminPanel" class="fixed inset-0 z-[90] hidden bg-cream overflow-auto no-print">
-  <div class="sticky top-0 z-10 bg-ink text-cream px-4 sm:px-6 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
-      <span>📊</span> <span>หลังบ้าน · หมูอาบแดดไชยปราการ</span>
-    </div>
-    <div class="flex items-center gap-2 text-xs">
-      <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg bg-terra hover:bg-terra-dark transition font-semibold">📥 Export CSV</button>
-      <button onclick="doAdminLogout()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">ออกจากระบบ</button>
-    </div>
-  </div>
-
-  <div class="bg-white border-b border-ink/10 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex gap-4 text-xs sm:text-sm font-semibold">
-      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="admin-tab py-3 border-b-2 border-terra text-terra">Dashboard</button>
-      <button onclick="switchTab('orders')" data-tab="orders" class="admin-tab py-3 border-b-2 border-transparent text-ink-soft hover:text-ink">รายการออเดอร์</button>
-    </div>
-  </div>
-
-  <div class="max-w-6xl mx-auto p-4 sm:p-6">
-    <div id="tab-dashboard" class="admin-tab-content space-y-5">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-ink/5">
-          <div class="text-xs text-ink-soft">ออเดอร์ทั้งหมด</div>
-          <div class="text-2xl font-bold mt-1" id="stat-total">0</div>
-        </div>
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-ink/5">
-          <div class="text-xs text-ink-soft">รอชำระเงิน</div>
-          <div class="text-2xl font-bold mt-1 text-yellow-600" id="stat-pending">0</div>
-        </div>
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-ink/5">
-          <div class="text-xs text-ink-soft">ชำระแล้ว / รอส่ง</div>
-          <div class="text-2xl font-bold mt-1 text-blue-600" id="stat-paid">0</div>
-        </div>
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-ink/5">
-          <div class="text-xs text-ink-soft">ยอดขายรวม</div>
-          <div class="text-2xl font-bold mt-1 text-terra" id="stat-revenue">฿0</div>
-        </div>
-      </div>
-    </div>
-
-    <div id="tab-orders" class="admin-tab-content hidden">
-      <div class="bg-white rounded-xl shadow-sm border border-ink/5 overflow-x-auto">
-        <table class="admin-table w-full text-xs">
-          <thead><tr><th>เลขออเดอร์</th><th>วันที่</th><th>ลูกค้า</th><th>ยอด</th><th>สถานะ / เลขพัสดุ</th><th>จัดการ</th></tr></thead>
-          <tbody id="ordersBody"></tbody>
-        </table>
-        <div id="emptyOrders" class="text-center py-10 text-ink-soft hidden">ยังไม่มีข้อมูลออเดอร์</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-/* ==================== CONFIG & STATE ==================== */
-const SHOP = {
-  lineId: '@papa8128',
-  promptpayId: '0946944902',
-  shippingFee: 50,
-  freeShipping: { minItems: 3, minAmount: 350 },
-  adminUser: 'admin',
-  adminPass: 'Just4you',
-};
-
-// ชี้พาธรูปภาพไปยังโฟลเดอร์ images/ สำหรับ GitHub Repository
-const PRODUCTS = [
-  {
-    id: 'p1',
-    name_th: 'หมูอาบแดด สูตรเจ๊อร (300g)',
-    name_en: 'Sun-Dried Pork - Je Or Recipe (300g)',
-    cat_th: '⭐ เมนูเด็ดขึ้นชื่อประจำบ้าน',
-    desc_th: 'น้ำหนัก 300g · เนื้อสะโพกหมูคัดพิเศษ มันน้อย นุ่มชุ่มฉ่ำ หมักซอสสูตรเจ๊อร รสหวานเค็มละมุน ตากแดดยามเช้า ไม่ใส่กระเทียมพริกไทย ซีลสุญญากาศสดใหม่',
-    price: 189,
-    img: 'images/p1.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
-    available: true
-  },
-  {
-    id: 'p2',
-    name_th: 'แคปหมูกรอบ (100g)',
-    name_en: 'Crispy Pork Rinds (100g)',
-    cat_th: '🥓 ของเคียงยอดฮิต',
-    desc_th: 'น้ำหนัก 100g · กรอบฟู เค็มพอดี ทอดสดใหม่ ทานคู่กับหมูอาบแดดและน้ำพริก',
-    price: 89,
-    img: 'images/p2.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80',
-    available: true
-  },
-  {
-    id: 'p3',
-    name_th: 'น้ำพริกกากหมู (200g)',
-    name_en: 'Northern Chili Paste (200g)',
-    cat_th: '🌶️ ซอสจิ้มรสเด็ด',
-    desc_th: 'น้ำหนัก 200g · กากหมูชิ้นโต คั่วพริกหอมๆ เผ็ดกำลังดี จิ้มหมูทอดอร่อยเข้ากันสุดๆ',
-    price: 129,
-    img: 'images/p3.jpg',
-    fallbackImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
-    available: true
-  },
-];
-
-let cart = {};
-let currentOrder = null;
-let bundleDiscount = 0;
-
-function loadOrders() {
-  try { return JSON.parse(localStorage.getItem('cp_orders') || '[]'); }
-  catch(e) { return []; }
-}
-function saveOrders(orders) {
-  try { localStorage.setItem('cp_orders', JSON.stringify(orders)); }
-  catch(e) {}
-}
-
-function showToast(msg, icon = '✨') {
-  const toast = document.getElementById('appToast');
-  document.getElementById('appToastText').textContent = msg;
-  document.getElementById('appToastIcon').textContent = icon;
-  toast.classList.remove('opacity-0', '-translate-y-3');
-  setTimeout(() => toast.classList.add('opacity-0', '-translate-y-3'), 2400);
-}
-
-function toggleMobileNav() {
-  const menu = document.getElementById('mobileNavMenu');
-  menu.classList.toggle('hidden');
-}
-
-function renderProducts() {
-  const grid = document.getElementById('productGrid');
-  if (!grid) return;
-  grid.innerHTML = PRODUCTS.map(p => {
-    const qty = cart[p.id] || 0;
-    return `
-      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 flex flex-col justify-between hover:shadow-md transition">
-        <div>
-          <div class="aspect-[4/3] bg-beige relative overflow-hidden">
-            <img src="${p.img}" onerror="this.src='${p.fallbackImg}'" alt="${p.name_th}" class="w-full h-full object-cover">
+        <!-- Stock toggle P3 -->
+        <div class="bg-white p-3.5 rounded-xl border border-stone-200 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-stone-400">น้ำพริก</span>
+            <h4 class="text-sm font-bold text-stone-800">น้ำพริกกากหมู (200g)</h4>
           </div>
-          <div class="p-5">
-            <span class="text-xs text-terra font-semibold uppercase">${p.cat_th}</span>
-            <h3 class="text-lg font-bold text-ink mt-1">${p.name_th}</h3>
-            <p class="text-xs text-ink-soft mt-1 leading-relaxed">${p.desc_th}</p>
+          <div class="flex items-center justify-between mt-3">
+            <span id="admin-stock-status-p3" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700">พร้อมจำหน่าย</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-stock-p3" checked onchange="toggleStock('p3')" class="sr-only peer">
+              <div class="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:width-4 after:transition-all peer-checked:bg-green-600"></div>
+            </label>
           </div>
         </div>
-        <div class="p-5 pt-0">
-          <div class="flex items-center justify-between pt-3 border-t border-ink/5">
-            <span class="text-xl font-bold text-terra tabular-nums">฿${p.price}</span>
-            ${qty > 0 ? `
-              <div class="flex items-center gap-2 bg-beige rounded-xl p-1">
-                <button onclick="changeQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white font-bold shadow-sm">−</button>
-                <span class="w-5 text-center font-bold text-xs">${qty}</span>
-                <button onclick="changeQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-terra text-white font-bold shadow-sm">+</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="flex-grow">
+    
+    <!-- HERO SECTION -->
+    <section class="relative bg-gradient-to-b from-amber-50/70 to-cozy-bg pt-8 pb-16 md:pt-16 md:pb-24 overflow-hidden">
+      <!-- Light mountain-shape decorative elements or overlays -->
+      <div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
+        <svg class="w-full h-full" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 600L240 450L480 520L720 320L960 480L1200 290L1440 420V600H0Z" fill="#b45309"/>
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- HERO COPYWRITING -->
+          <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
+            
+            <!-- Cozy Badge -->
+            <div class="inline-flex items-center gap-2 bg-amber-100/80 border border-amber-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#b45309] shadow-sm">
+              🏔️ ครัวบ้านไม้กลางหุบเขา · รับลมหนาวและไอแดดยามเช้า
+            </div>
+
+            <!-- Page Title with clean scale, spacing & line-height -->
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+              หมูอาบแดด <span class="text-[#b45309]">สูตรเจ๊อร</span>
+              <span class="block mt-2 text-xl sm:text-2xl md:text-3xl font-bold text-[#c2410c]">
+                นุ่มฉ่ำ กลมกล่อม จากครัวไม้กลางหุบเขา
+              </span>
+            </h1>
+
+            <!-- Descriptive copy -->
+            <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              ทำสดใหม่จากบ้านไม้หลังเล็กกลางหมู่บ้านในหุบเขา คัดสรรเนื้อสะโพกหมูชั้นดีมันน้อย นำมาหมักด้วยซอสปรุงรสสูตรเจ๊อร ผสมผสานรสชาติหวานเค็มละมุนกลมกล่อมอย่างลงตัว ผ่านกระบวนการผึ่งลมหนาวธรรมชาติและอาบแสงแดดอ่อนๆ ยามเช้าบนดอยสูง ไร้สารกันบูด ไร้สารเจือปน ทอดง่ายเพียง 3 นาที กลิ่นหอมฟุ้งลอยไกล ชวนน้ำลายสอ นุ่มนวลชุ่มฉ่ำ ทานง่ายไม่ติดฟัน เด็กๆ ทานดี ผู้ใหญ่ทานอร่อยคู่กับข้าวสวยร้อนๆ
+            </p>
+
+            <!-- Value Badges Grid -->
+            <div class="flex flex-wrap gap-2.5 justify-center lg:justify-start">
+              <span class="bg-white border border-cozy-border rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-stone-700 shadow-sm flex items-center gap-1.5">
+                <span class="text-emerald-500">✓</span> เนื้อสะโพกล้วน นุ่มฉ่ำ มันน้อย
+              </span>
+              <span class="bg-white border border-cozy-border rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-stone-700 shadow-sm flex items-center gap-1.5">
+                <span class="text-emerald-500">✓</span> แดดยามเช้า ลมหนาวธรรมชาติ
+              </span>
+              <span class="bg-white border border-cozy-border rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-stone-700 shadow-sm flex items-center gap-1.5">
+                <span class="text-emerald-500">✓</span> ไร้สารกันบูด ซีลสุญญากาศ
+              </span>
+            </div>
+
+            <!-- Main Interactive Calls to Action -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+              <a href="#bundles" class="w-full sm:w-auto text-center bg-[#b45309] hover:bg-[#92400e] text-amber-50 font-bold px-8 py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                <span>🎁 เลือกเซ็ตสุดคุ้มส่งฟรี</span>
+              </a>
+              <a href="#products" class="w-full sm:w-auto text-center bg-white hover:bg-amber-50/50 text-stone-800 font-semibold px-8 py-4 rounded-2xl border border-cozy-border transition-all flex items-center justify-center gap-2">
+                <span>ดูสินค้าทั้งหมด</span>
+              </a>
+              <a rel="noopener" class="w-full sm:w-auto text-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-4 rounded-2xl transition-all flex items-center justify-center gap-2" data-link-removed aria-disabled="true" role="link" title="Link removed: its address didn't come from this conversation.">
+                <!-- Simple Line SVG -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.564.39.084.922.258 1.058.592.12.296.08.759.04 1.059l-.178 1.072c-.054.324-.262 1.267 1.127.691 1.39-.577 7.491-4.413 10.222-7.553C22.658 14.595 24 12.593 24 10.304zm-14.865 3.52c0 .414-.336.75-.75.75H6.012c-.414 0-.75-.336-.75-.75V8.587c0-.414.336-.75.75-.75s.75.336.75.75v4.237h1.623c.414 0 .75.336.75.75zm2.25 0c0 .414-.336.75-.75.75s-.75-.336-.75-.75V8.587c0-.414.336-.75.75-.75s.75.336.75.75v5.237zm4.763-5.237v4.444L14.49 8.358c-.145-.195-.36-.311-.595-.311h-.01c-.414 0-.75.336-.75.75v5.237c0 .414.336.75.75.75s.75-.336.75-.75V9.642l1.658 2.228c.145.195.36.311.595.311h.01c.414 0 .75-.336.75-.75V8.587c0-.414-.336-.75-.75-.75s-.75.336-.75.75zm5.138 2.228h-1.623V9.337h1.623c.414 0 .75-.336.75-.75s-.75-.75-.75-.75h-2.373c-.414 0-.75.336-.75.75v5.237c0 .414.336.75.75.75h2.373c.414 0 .75-.336.75-.75s-.75-.75-.75-.75z"/>
+                </svg>
+                <span>LINE @papa8128</span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- HERO VISUAL HERO CARD -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative bg-white p-4 rounded-3xl border border-cozy-border shadow-xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-[4/3]">
+                <!-- Warm country mountain cottage background (representing Or's kitchen) -->
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="หมูอาบแดดเจ๊อร" class="w-full h-full object-cover">
+                <!-- Tiny Overlay badge for handmade -->
+                <div class="absolute top-3 left-3 bg-[#b45309]/95 text-amber-50 text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+                  ✨ แดดธรรมชาติ 100%
+                </div>
               </div>
-            ` : `
-              <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-xl bg-terra text-white text-xs font-semibold hover:bg-terra-dark transition">
-                + ใส่ตะกร้า
-              </button>
-            `}
+              <div class="pt-4 pb-2 px-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-stone-800 text-lg">สูตรเจ๊อร ครัวบ้านไม้ในหุบเขา</h3>
+                  <span class="text-[#b45309] font-bold text-sm bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-100">โฮมเมดพรีเมียม</span>
+                </div>
+                <div class="flex items-center gap-1 text-amber-500 mt-1.5 text-sm">
+                  <span>⭐⭐⭐⭐⭐</span>
+                  <span class="text-stone-500 text-xs font-medium ml-1.5">(รีวิวจากลูกค้ากว่า 500+ คน)</span>
+                </div>
+              </div>
+            </div>
+            <!-- Background Blob -->
+            <div class="absolute -bottom-8 -right-8 w-44 h-44 bg-amber-200/50 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute -top-8 -left-8 w-36 h-36 bg-orange-100 rounded-full blur-2xl -z-10"></div>
           </div>
+
         </div>
       </div>
-    `;
-  }).join('');
-}
+    </section>
 
-function addToCart(id) {
-  cart[id] = (cart[id] || 0) + 1;
-  updateCart();
-  renderProducts();
-  showToast('เพิ่มสินค้าลงในตะกร้าแล้ว', '🛒');
-}
-
-function changeQty(id, delta) {
-  cart[id] = (cart[id] || 0) + delta;
-  if (cart[id] <= 0) delete cart[id];
-  updateCart();
-  renderProducts();
-}
-
-function cartCount() { return Object.values(cart).reduce((a,b) => a+b, 0); }
-function cartSubtotal() {
-  const sum = Object.entries(cart).reduce((s,[id,q]) => {
-    const p = PRODUCTS.find(x => x.id === id);
-    return s + (p ? p.price * q : 0);
-  }, 0);
-  return Math.max(0, sum - bundleDiscount);
-}
-function shippingFee() {
-  const sub = cartSubtotal();
-  const count = cartCount();
-  if (count === 0) return 0;
-  if (count >= SHOP.freeShipping.minItems && sub >= SHOP.freeShipping.minAmount) return 0;
-  return SHOP.shippingFee;
-}
-
-function updateCart() {
-  const count = cartCount();
-  const sub = cartSubtotal();
-  const ship = shippingFee();
-  const grand = sub + ship;
-
-  // Badge
-  const badge = document.getElementById('cartBadge');
-  if (count > 0) {
-    badge.textContent = count;
-    badge.classList.remove('hidden');
-  } else {
-    badge.classList.add('hidden');
-  }
-
-  // Items List
-  const list = document.getElementById('cartItems');
-  if (count === 0) {
-    list.innerHTML = `<div class="text-center py-8 text-xs text-ink-soft">ตะกร้าของคุณยังว่างอยู่ครับ</div>`;
-    document.getElementById('crossSellBanner').classList.add('hidden');
-  } else {
-    list.innerHTML = Object.entries(cart).map(([id, qty]) => {
-      const p = PRODUCTS.find(x => x.id === id);
-      return `
-        <div class="flex items-center justify-between p-2.5 bg-white rounded-xl border border-ink/5 text-xs">
-          <div>
-            <div class="font-bold text-ink">${p.name_th}</div>
-            <div class="text-terra">฿${p.price} × ${qty}</div>
+    <!-- LIVE FREE SHIPPING BAR (BANNER STATUS) -->
+    <div id="live-shipping-bar-container" class="bg-amber-50 border-y border-cozy-border/60 py-3.5 sticky top-16 sm:top-20 z-30 shadow-sm transition-all">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base sm:text-lg">🚚</span>
+            <span id="shipping-banner-text" class="text-xs sm:text-sm font-bold text-[#b45309]">
+              สั่งซื้อสินค้าชิ้นใดก็ได้ 3 ชิ้นขึ้นไป และยอดรวมครบ ฿350 จัดส่งฟรีทั่วไทยทันที!
+            </span>
           </div>
-          <div class="flex items-center gap-1.5 bg-beige rounded-lg p-1">
-            <button onclick="changeQty('${id}', -1)" class="w-6 h-6 rounded bg-white font-bold">−</button>
-            <span class="w-4 text-center font-bold">${qty}</span>
-            <button onclick="changeQty('${id}', 1)" class="w-6 h-6 rounded bg-terra text-white font-bold">+</button>
+          <!-- Progress bar track -->
+          <div class="w-full sm:w-48 bg-stone-200 h-2.5 rounded-full overflow-hidden shadow-inner relative">
+            <div id="shipping-banner-progress" class="bg-[#b45309] h-full rounded-full transition-all duration-500 w-0"></div>
+          </div>
+          <span id="shipping-banner-status" class="text-xs font-semibold text-cozy-muted">(ซื้อเพิ่มอีก 3 ชิ้น)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMOTIONAL BUNDLE SETS (เซ็ตสุดคุ้ม) -->
+    <section id="bundles" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#b45309] bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200">โปรโมชั่นพิเศษ</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 text-stone-900">เซ็ตสุดคุ้มยอดนิยมของเจ๊อร</h2>
+          <p class="text-sm sm:text-base text-cozy-muted mt-2">คุ้มค่ากว่า สะดวกยิ่งกว่าด้วยเซ็ตพร้อมส่งฟรี! ได้รับสิทธิ์จัดส่งฟรีทั่วไทยโดยไม่ต้องคำนวณเพิ่ม</p>
+        </div>
+
+        <div id="bundleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+          <!-- Bundle cards will be populated dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUCT CATALOG (สินค้าทั้งหมด) -->
+    <section id="products" class="py-16 bg-cozy-bg border-t border-cozy-border/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#b45309] bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200">เมนูต้นตำรับ</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 text-stone-900">สั่งสินค้าแยกชิ้นตามใจชอบ</h2>
+          <p class="text-sm sm:text-base text-cozy-muted mt-2">วัตถุดิบคัดพรีเมียม ปรุงและตากแดดยามเช้าอย่างดี สะอาด ปลอดภัย ปิดผนึกซีลสุญญากาศสดใหม่ทุกวัน</p>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+          <!-- Product cards will be populated dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COOKING GUIDE SECTION (วิธีทอดให้อร่อย) -->
+    <section id="guide" class="py-16 bg-white border-t border-cozy-border/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden shadow-lg aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="วิธีทอดหมูอาบแดดให้อร่อย" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+              <div class="absolute bottom-6 left-6 text-white">
+                <span class="bg-amber-500 text-stone-950 font-bold text-xs uppercase px-2.5 py-1 rounded">เคล็ดลับก้นครัว</span>
+                <h4 class="text-lg font-bold mt-1.5">ทอดง่ายๆ ใน 3 นาที</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">เคล็ดลับทอดหมูอาบแดด "สูตรเจ๊อร" ให้อร่อยฟิน</h2>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+              เพื่อให้หมูแดดเดียวออกมาสีสวย นุ่มใน ชุ่มฉ่ำ ไม่กระด้าง และไม่แห้งแข็งจนเคี้ยวยาก เจ๊อรแนะนำให้ทำตามเคล็ดลับง่ายๆ 3 ข้อด้านล่างนี้เลยค่ะ:
+            </p>
+
+            <div class="space-y-4">
+              <!-- Step 1 -->
+              <div class="flex gap-4 items-start">
+                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center font-bold text-[#b45309] flex-shrink-0">1</div>
+                <div>
+                  <h4 class="font-bold text-stone-800">ตั้งน้ำมันให้ร้อนด้วยไฟกลาง</h4>
+                  <p class="text-sm text-cozy-muted mt-0.5">ใช้น้ำมันปริมาณพอสมควร รอจนเริ่มร้อน จากนั้นปรับความแรงเป็นไฟกลางค่อนไปทางอ่อน ไม่ควรใช้ไฟแรงจัดเพราะจะทำให้ด้านนอกไหม้แต่ด้านในเหนียว</p>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="flex gap-4 items-start">
+                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center font-bold text-[#b45309] flex-shrink-0">2</div>
+                <div>
+                  <h4 class="font-bold text-stone-800">ทอดสั้นๆ เพียง 2.5 - 3 นาที</h4>
+                  <p class="text-sm text-cozy-muted mt-0.5">นำหมูอาบแดดเจ๊อรลงทอด คอยกลับด้านเรื่อยๆ ทอดเพียง 3 นาทีกว่าๆ ให้มีสีเหลืองทองระเรื่อสวยงาม แล้วตักขึ้นพักน้ำมันทันที เนื้อหมูจะยังคงความชุ่มฉ่ำนุ่มละมุนข้างใน</p>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="flex gap-4 items-start">
+                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center font-bold text-[#b45309] flex-shrink-0">3</div>
+                <div>
+                  <h4 class="font-bold text-stone-800">ใช้หม้อทอดไร้น้ำมัน (Air Fryer) ก็ง่าย</h4>
+                  <p class="text-sm text-cozy-muted mt-0.5">พรมน้ำมันพืชเล็กน้อยที่ผิวหมู อบด้วยไฟ 180°C นาน 5 - 8 นาที (แล้วแต่ความชอบ) หมูจะฟู หอมฉุย นุ่มฟินแบบไร้น้ำมันกวนใจ</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cooking CTA -->
+            <div class="pt-4 border-t border-stone-100 flex items-center gap-3 text-sm text-[#b45309] font-semibold">
+              <span>💡 ทานคู่กับแคปหมูกรอบและน้ำพริกกากหมูเจ๊อร บอกเลยว่าฟินคูณสาม!</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY SECTION (เรื่องราวเจ๊อร) -->
+    <section id="story" class="py-16 bg-cozy-bg border-t border-cozy-border/50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="text-3xl">🏡</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 text-stone-900">เรื่องราว "ครัวเจ๊อร" กลางสายหมอก</h2>
+        <p class="text-xs sm:text-sm font-semibold text-[#b45309] mt-1">สูตรโฮมเมดดั้งเดิมด้วยใจรักและความอบอุ่น</p>
+        
+        <div class="mt-6 text-stone-600 space-y-4 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
+          <p>
+            ในหมู่บ้านเล็กๆ ท่ามกลางหุบเขาอันเงียบสงบ ที่ซึ่งลมหนาวพัดโชยมาตลอดปี และแสงแดดอ่อนๆ ยามเช้าเริ่มส่องสว่างเหนือยอดดอย มีบ้านไม้สองชั้นหลังกะทัดรัดหลังหนึ่งเป็นที่ตั้งของครัวเล็กๆ ของ <strong class="text-stone-800">"เจ๊อร"</strong> หญิงวัยกลางคนผู้มีความสุขกับการปรุงอาหารเลิศรสให้ครอบครัวทานอยู่เสมอ
+          </p>
+          <p>
+            สิ่งที่เป็นที่กล่าวขานและทำให้เพื่อนบ้านทุกคนติดใจจนต้องแวะมาเยือนอยู่บ่อยๆ คือ <strong class="text-[#b45309]">"หมูอาบแดด"</strong> สูตรพิเศษของเจ๊อร เจ๊อรคัดเลือกเฉพาะเนื้อสะโพกหมูที่มันน้อยเป็นพิเศษ นำมาหมักด้วยสูตรโบราณดั้งเดิมรสชาติกลมกล่อม หวานเค็มละมุนกลมกลืนกัน โดยไร้สารเคมีและสารกันบูดใดๆ
+          </p>
+          <p>
+            เจ๊อรจะนำหมูไปตากผึ่งลมเย็นๆ และแดดอุ่นธรรมชาติของยอดดอยในเวลาเช้าตรู่ ทำให้เนื้อหมูแห้งหอมอย่างพอดีแต่ยังมีน้ำในเนื้อกักเก็บไว้ด้านในอย่างสมบูรณ์แบบ วันนี้เจ๊อรพร้อมส่งต่อความอบอุ่นและรสชาติความอร่อยจากครัวบ้านไม้ในหุบเขาตรงถึงหน้าบ้านของคุณแล้วค่ะ
+          </p>
+        </div>
+
+        <div class="mt-8 flex justify-center gap-4">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=150&h=150&q=80" alt="Jay Or Story Thumb 1" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-2xl border-2 border-white shadow">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=150&h=150&q=80" alt="Jay Or Story Thumb 2" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-2xl border-2 border-white shadow">
+        </div>
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
+    <section id="faq" class="py-16 bg-white border-t border-cozy-border/40">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">คำถามที่พบบ่อย (FAQ)</h2>
+          <p class="text-sm text-cozy-muted mt-1.5">หากมีคำถามเพิ่มเติมสามารถทักแชทสอบถามเจ๊อรได้ตลอดเวลานะคะ</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Q1 -->
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5">
+            <h4 class="font-bold text-stone-950 text-sm sm:text-base flex items-center gap-2">
+              <span class="text-amber-500">Q:</span> สินค้ามีอายุการจัดเก็บได้นานเท่าไรคะ?
+            </h4>
+            <p class="text-stone-600 text-xs sm:text-sm mt-1.5 pl-6">
+              เนื่องจากสินค้าของเราซีลสุญญากาศอย่างดีและไม่ใส่สารกันบูด: <br>
+              - แช่ช่องฟรีซ (Freeze) เก็บได้นานถึง 3 - 6 เดือน <br>
+              - แช่ช่องเย็นธรรมดา เก็บได้นาน 1 - 2 สัปดาห์ <br>
+              - อยู่นอกตู้เย็นระหว่างจัดส่งได้ 3 - 5 วัน โดยไม่เสียค่ะ
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5">
+            <h4 class="font-bold text-stone-950 text-sm sm:text-base flex items-center gap-2">
+              <span class="text-amber-500">Q:</span> ส่งสินค้าทางไหน และใช้เวลากี่วันถึง?
+            </h4>
+            <p class="text-stone-600 text-xs sm:text-sm mt-1.5 pl-6">
+              จัดส่งทั่วประเทศไทยด้วยรถขนส่งเอกชนแบบด่วนพิเศษ (จัดส่งด้วยซองคูลพัสดุและเจลเย็นคุณภาพสูง) ทั่วไปใช้เวลาเพียง 1 - 2 วันทำการหลังจัดส่ง ของก็ถึงหน้าบ้านคุณแล้วค่ะ
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5">
+            <h4 class="font-bold text-stone-950 text-sm sm:text-base flex items-center gap-2">
+              <span class="text-amber-500">Q:</span> สามารถทานโดยไม่ทอดได้ไหมคะ?
+            </h4>
+            <p class="text-stone-600 text-xs sm:text-sm mt-1.5 pl-6">
+              หมูอาบแดดเจ๊อรเป็นกึ่งสำเร็จรูปดิบซีลสุญญากาศ ลูกค้าต้องนำไปผ่านความร้อนให้สุกก่อนทานนะคะ ไม่ว่าจะเป็นการทอดด้วยน้ำมัน หรืออบด้วยหม้อทอดไร้น้ำมัน เพื่อสุขอนามัยและรสชาติที่หอมนุ่มอร่อยที่สุดค่ะ
+            </p>
           </div>
         </div>
-      `;
-    }).join('');
 
-    // Cross-sell check
-    if (cart['p1'] > 0 && !cart['p3']) {
-      document.getElementById('crossSellBanner').classList.remove('hidden');
-    } else {
-      document.getElementById('crossSellBanner').classList.add('hidden');
-    }
-  }
+      </div>
+    </section>
 
-  document.getElementById('subtotal').textContent = '฿' + sub.toLocaleString();
-  document.getElementById('shipping').textContent = ship === 0 && count > 0 ? 'ฟรี' : '฿' + ship;
-  document.getElementById('grandTotal').textContent = '฿' + grand.toLocaleString();
-  document.getElementById('checkoutBtn').disabled = count === 0;
+  </main>
 
-  // Mobile bar
-  document.getElementById('mobileCartCount').textContent = count;
-  document.getElementById('mobileCartTotal').textContent = '฿' + grand.toLocaleString();
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-stone-900 text-stone-100 border-t border-stone-800 pt-16 pb-24 md:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Column 1: Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center border border-stone-700">
+              <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                <path d="m19 12-7-5-7 5M19 12v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6"/>
+              </svg>
+            </div>
+            <span class="text-lg font-bold text-amber-400">หมูอาบแดด สูตรเจ๊อร</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+            หมูอาบแดดโฮมเมดสูตรเจ๊อรดั้งเดิม คัดเนื้อสะโพกหมูมันน้อย ซีลสุญญากาศจัดส่งด่วนพิเศษตรงถึงมือคุณด้วยความหอมอร่อยจากครัวบ้านไม้ในหุบเขา
+          </p>
+        </div>
 
-  // Progress Bar
-  const { minItems, minAmount } = SHOP.freeShipping;
-  const pct = Math.min(100, Math.round(((Math.min(1, count / minItems) * 0.5) + (Math.min(1, sub / minAmount) * 0.5)) * 100));
-  document.getElementById('inlineShipBar').style.width = pct + '%';
-  document.getElementById('drawerShipBar').style.width = pct + '%';
-  document.getElementById('drawerShipPercent').textContent = pct + '%';
-  document.getElementById('inlineShipCountText').textContent = `${count}/${minItems} ชิ้น · ฿${sub}/฿${minAmount}`;
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h3 class="font-bold text-amber-400 text-sm sm:text-base mb-4">เมนูนำทาง</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-stone-400">
+            <li><a href="#bundles" class="hover:text-white transition-colors">🎁 โปรเซ็ตสุดคุ้ม</a></li>
+            <li><a href="#products" class="hover:text-white transition-colors">✨ รายการสินค้าเดี่ยว</a></li>
+            <li><a href="#guide" class="hover:text-white transition-colors">🍳 เคล็ดลับการทอด</a></li>
+            <li><a href="#story" class="hover:text-white transition-colors">🏡 ครัวเจ๊อรในหุบเขา</a></li>
+          </ul>
+        </div>
 
-  const hint = document.getElementById('shippingHint');
-  if (count >= minItems && sub >= minAmount) {
-    hint.textContent = '🎉 ยินดีด้วย! คุณได้รับสิทธิ์ส่งฟรีแล้ว';
-  } else {
-    hint.textContent = `เพิ่มอีก ${Math.max(0, minItems - count)} ชิ้น และ ฿${Math.max(0, minAmount - sub)} เพื่อส่งฟรี`;
-  }
-}
+        <!-- Column 3: Contacts -->
+        <div>
+          <h3 class="font-bold text-amber-400 text-sm sm:text-base mb-4">ช่องทางติดต่อ</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-stone-400">
+            <li class="flex items-center gap-2">
+              <span>📞</span> <span>เบอร์โทร: 084-500-1111</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span>💬</span> <span>LINE ID: @papa8128</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span>📍</span> <span>สถานที่ผลิต: ครัวบ้านไม้เจ๊อร ต.ในหุบเขา ยอดดอยสูง</span>
+            </li>
+          </ul>
+        </div>
 
-function addBundleSet(type) {
-  if (type === 'trio') {
-    cart['p1'] = (cart['p1'] || 0) + 1;
-    cart['p2'] = (cart['p2'] || 0) + 1;
-    cart['p3'] = (cart['p3'] || 0) + 1;
-    bundleDiscount = 10;
-  } else if (type === 'pork3') {
-    cart['p1'] = (cart['p1'] || 0) + 3;
-  }
-  updateCart();
-  renderProducts();
-  openCart();
-  showToast('เพิ่มเซ็ตสุดคุ้มลงในตะกร้าแล้ว', '🎁');
-}
+        <!-- Column 4: Badges -->
+        <div>
+          <h3 class="font-bold text-amber-400 text-sm sm:text-base mb-4">รับประกันความพึงพอใจ</h3>
+          <p class="text-xs text-stone-400 leading-relaxed mb-3">
+            หากได้รับสินค้าเสียหาย แร่กลิ่นไม่พึงปรารถนา หรือถุงซีลสุญญากาศรั่วอันเนื่องมาจากการจัดส่ง ทักแชทหาเราได้ทันที ยินดีเคลมใหม่ให้ 100% ค่ะ
+          </p>
+          <!-- Social icons with official vectors -->
+          <div class="flex items-center gap-3">
+            <!-- LINE Icon SVG -->
+            <a rel="noopener" class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white hover:scale-110 transition-transform" aria-label="LINE LINE" data-link-removed aria-disabled="true" role="link" title="Link removed: its address didn't come from this conversation.">
+              <svg class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24" style="width: 18px; height: 18px;">
+                <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.564.39.084.922.258 1.058.592.12.296.08.759.04 1.059l-.178 1.072c-.054.324-.262 1.267 1.127.691 1.39-.577 7.491-4.413 10.222-7.553C22.658 14.595 24 12.593 24 10.304z"/>
+              </svg>
+            </a>
+            <!-- Facebook Icon SVG -->
+            <a rel="noopener" class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white hover:scale-110 transition-transform" aria-label="Facebook" data-link-removed aria-disabled="true" role="link" title="Link removed: its address didn't come from this conversation.">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
 
-function addCombo() {
-  cart['p3'] = (cart['p3'] || 0) + 1;
-  bundleDiscount = 10;
-  updateCart();
-  renderProducts();
-  showToast('เพิ่มน้ำพริกกากหมูพร้อมส่วนลด ฿10 แล้ว', '🌶️');
-}
+      </div>
 
-function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
-function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
-function openCheckout() {
-  closeCart();
-  const sub = cartSubtotal(), ship = shippingFee();
-  document.getElementById('co-subtotal').textContent = '฿' + sub.toLocaleString();
-  document.getElementById('co-shipping').textContent = ship === 0 ? 'ฟรี' : '฿' + ship;
-  document.getElementById('co-total').textContent = '฿' + (sub + ship).toLocaleString();
-  document.getElementById('checkoutModal').classList.remove('hidden');
-}
-function closeCheckout() { document.getElementById('checkoutModal').classList.add('hidden'); }
-
-function generateOrderAndShowQR() {
-  const name = document.getElementById('custName').value.trim();
-  const phone = document.getElementById('custPhone').value.trim();
-  const address = document.getElementById('custAddress').value.trim();
-  const note = document.getElementById('custNote').value.trim();
-  const errBox = document.getElementById('checkoutErrorBox');
-
-  if (!name || !phone || !address) {
-    errBox.textContent = '⚠️ กรุณากรอกชื่อ เบอร์โทร และที่อยู่จัดส่งให้ครบถ้วนครับ';
-    errBox.classList.remove('hidden');
-    return;
-  }
-  errBox.classList.add('hidden');
-
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('th-TH', { day:'2-digit', month:'2-digit', year:'2-digit' }).replace(/\//g,'');
-  const orderId = 'CP' + dateStr + '-' + Math.floor(1000 + Math.random() * 9000);
-  const dateTimeStr = now.toLocaleDateString('th-TH', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
-
-  const items = Object.entries(cart).map(([id, qty]) => {
-    const p = PRODUCTS.find(x => x.id === id);
-    return { name: p.name_th, price: p.price, qty, total: p.price * qty };
-  });
-
-  const sub = cartSubtotal(), ship = shippingFee(), grand = sub + ship;
-  currentOrder = { orderId, timestamp: now.toISOString(), dateTimeStr, name, phone, address, note, items, sub, ship, grand, status: 'pending' };
-
-  const orders = loadOrders();
-  orders.unshift(currentOrder);
-  saveOrders(orders);
-
-  // Render QR Modal
-  document.getElementById('qr-orderid').textContent = '#' + orderId;
-  document.getElementById('qr-date').textContent = dateTimeStr;
-  document.getElementById('qr-total').textContent = '฿' + grand.toLocaleString();
-  document.getElementById('qr-grand').textContent = '฿' + grand.toLocaleString();
-  document.getElementById('qr-promptpay').textContent = SHOP.promptpayId;
-  document.getElementById('qr-code-container').innerHTML = `<img src="https://promptpay.io/${SHOP.promptpayId}/${grand}.png" style="width:180px;height:180px;display:block;margin:0 auto;">`;
-
-  document.getElementById('qr-items').innerHTML = items.map(i => `
-    <div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span>฿${i.total}</span></div>
-  `).join('');
-
-  let lineMsg = `🛒 Order #${orderId}\n📅 ${dateTimeStr}\n\n📦 สินค้า:\n`;
-  items.forEach(i => lineMsg += `• ${i.name} ×${i.qty} = ฿${i.total}\n`);
-  lineMsg += `\n💰 ยอดสุทธิ: ฿${grand}\n\n🚚 จัดส่งที่:\n${name}\n${phone}\n${address}\n${note ? 'หมายเหตุ: ' + note : ''}`;
-  document.getElementById('qr-line-btn').href = `https://line.me/R/oaMessage/${SHOP.lineId}/?${encodeURIComponent(lineMsg)}`;
-
-  closeCheckout();
-  document.getElementById('qrModal').classList.remove('hidden');
-  cart = {};
-  bundleDiscount = 0;
-  updateCart();
-  renderProducts();
-}
-
-function closeQR() { document.getElementById('qrModal').classList.add('hidden'); }
-function copyPromptPay() {
-  navigator.clipboard?.writeText(SHOP.promptpayId);
-  showToast(`คัดลอกเบอร์พร้อมเพย์แล้ว`, '📋');
-}
-function copyOrderText(id) {
-  const txt = document.getElementById(id).textContent.replace('#','');
-  navigator.clipboard?.writeText(txt);
-  showToast(`คัดลอกเลขออเดอร์ ${txt} แล้ว`, '📋');
-}
-function copyOrderSummary() {
-  if (!currentOrder) return;
-  const o = currentOrder;
-  let t = `หมูอาบแดดไชยปราการ #${o.orderId}\nยอดชำระ: ฿${o.grand}\nผู้รับ: ${o.name} (${o.phone})\nที่อยู่: ${o.address}`;
-  navigator.clipboard?.writeText(t);
-  showToast('คัดลอกสรุปรายการแล้ว ส่งในแชท LINE ได้ทันที', '📋');
-}
-
-function openTrackOrderModal() { document.getElementById('trackOrderModal').classList.remove('hidden'); searchCustomerOrder(); }
-function closeTrackOrderModal() { document.getElementById('trackOrderModal').classList.add('hidden'); }
-
-function searchCustomerOrder() {
-  const q = (document.getElementById('trackInput').value || '').trim().toLowerCase().replace('#','');
-  const all = loadOrders();
-  const matched = q ? all.filter(o => o.orderId.toLowerCase().includes(q) || o.phone.includes(q)) : all.slice(0, 3);
-  const area = document.getElementById('trackResultArea');
-  if (matched.length === 0) {
-    area.innerHTML = `<div class="text-xs text-center py-6 text-ink-soft">ไม่พบข้อมูลคำสั่งซื้อ</div>`;
-    return;
-  }
-  area.innerHTML = matched.map(o => `
-    <div class="bg-white p-3 rounded-xl border border-ink/10 text-xs space-y-1">
-      <div class="flex justify-between font-bold"><span class="text-terra">#${o.orderId}</span><span>฿${o.grand}</span></div>
-      <div class="text-ink-soft">${o.dateTimeStr} · ผู้รับ: ${o.name}</div>
+      <div class="border-t border-stone-800 pt-6 text-center text-xs text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span>© 2025 หมูอาบแดด สูตรเจ๊อร. สงวนลิขสิทธิ์ทั้งหมด.</span>
+        <span>อบอุ่น อร่อยกลมกล่อม จากใจยอดดอย ⛰️</span>
+      </div>
     </div>
-  `).join('');
-}
+  </footer>
 
-function toggleFaq(btn) {
-  btn.closest('.faq-item').classList.toggle('open');
-}
+  <!-- MOBILE BOTTOM STICKY CART BAR -->
+  <div id="mobileStickyBar" class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-cozy-border py-3 px-4 z-40 flex items-center justify-between shadow-2xl transition-all translate-y-0">
+    <div class="flex flex-col">
+      <span class="text-xs text-cozy-muted">ยอดรวมสินค้า</span>
+      <span id="mobile-sticky-total" class="text-lg font-bold text-[#b45309]">฿0</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleCartDrawer()" class="bg-[#b45309] hover:bg-[#92400e] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all flex items-center gap-1.5 active:scale-95 shadow-lg">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span>ดูตะกร้า (<span id="mobile-sticky-qty">0</span>)</span>
+      </button>
+    </div>
+  </div>
 
-// Hero slide rotation
-let slideIdx = 0;
-setInterval(() => {
-  const slides = document.querySelectorAll('.hero-slide');
-  if (slides.length < 2) return;
-  slides[slideIdx].classList.remove('opacity-100', 'z-10');
-  slides[slideIdx].classList.add('opacity-0', 'z-0');
-  slideIdx = (slideIdx + 1) % slides.length;
-  slides[slideIdx].classList.remove('opacity-0', 'z-0');
-  slides[slideIdx].classList.add('opacity-100', 'z-10');
-}, 4500);
+  <!-- SHOPPING CART SIDE DRAWER PANEL -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 bg-stone-900/60 z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCartDrawer()"></div>
+  <div id="cartDrawer" class="fixed right-0 top-0 bottom-0 w-full sm:w-[460px] bg-white z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-4 border-b border-cozy-border flex items-center justify-between bg-stone-50">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🛒</span>
+        <h3 class="text-lg font-bold text-stone-900">ตะกร้าสินค้าของคุณ</h3>
+      </div>
+      <button onclick="toggleCartDrawer()" class="p-2 text-stone-400 hover:text-stone-700 rounded-lg hover:bg-stone-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
 
-// Admin Functions
-function showAdminLogin() { document.getElementById('adminLogin').classList.remove('hidden'); }
-function hideAdminLogin() { document.getElementById('adminLogin').classList.add('hidden'); }
-function doAdminLogin() {
-  const u = document.getElementById('adminUser').value.trim();
-  const p = document.getElementById('adminPass').value;
-  if (u === SHOP.adminUser && p === SHOP.adminPass) {
-    hideAdminLogin();
-    document.getElementById('adminPanel').classList.remove('hidden');
-    renderAdmin();
-  } else {
-    document.getElementById('loginError').textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
-    document.getElementById('loginError').classList.remove('hidden');
-  }
-}
-function doAdminLogout() { document.getElementById('adminPanel').classList.add('hidden'); }
-function switchTab(t) {
-  document.querySelectorAll('.admin-tab').forEach(b => {
-    b.classList.remove('border-terra', 'text-terra');
-    b.classList.add('border-transparent', 'text-ink-soft');
-  });
-  document.querySelector(`[data-tab="${t}"]`).classList.add('border-terra', 'text-terra');
-  document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
-  document.getElementById('tab-' + t).classList.remove('hidden');
-  renderAdmin();
-}
-function renderAdmin() {
-  const orders = loadOrders();
-  document.getElementById('stat-total').textContent = orders.length;
-  document.getElementById('stat-pending').textContent = orders.filter(o => o.status === 'pending').length;
-  document.getElementById('stat-paid').textContent = orders.filter(o => o.status === 'paid').length;
-  document.getElementById('stat-revenue').textContent = '฿' + orders.reduce((s,o) => s + o.grand, 0).toLocaleString();
+    <!-- Live Free Shipping Status (In Cart) -->
+    <div id="cart-promo-banner" class="bg-amber-50 p-4 border-b border-cozy-border text-xs sm:text-sm">
+      <div class="flex flex-col gap-1">
+        <span id="cart-promo-message" class="font-bold text-[#b45309]"></span>
+        <!-- Progress bar -->
+        <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden mt-1 relative">
+          <div id="cart-promo-progress" class="bg-[#b45309] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
 
-  const body = document.getElementById('ordersBody');
-  if (orders.length === 0) {
-    body.innerHTML = '';
-    document.getElementById('emptyOrders').classList.remove('hidden');
-  } else {
-    document.getElementById('emptyOrders').classList.add('hidden');
-    body.innerHTML = orders.map(o => `
-      <tr>
-        <td class="font-mono font-bold text-terra">${o.orderId}</td>
-        <td>${o.dateTimeStr}</td>
-        <td>${o.name}<br><span class="text-ink-soft">${o.phone}</span></td>
-        <td class="font-bold">฿${o.grand}</td>
-        <td><span class="px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-800 font-semibold">${o.status}</span></td>
-        <td><button onclick="alert('ข้อมูลจัดส่ง: ' + '${o.address}')" class="text-terra hover:underline">ดูที่อยู่</button></td>
-      </tr>
-    `).join('');
-  }
-}
+    <!-- Cart Drawer Content -->
+    <div class="flex-grow overflow-y-auto p-4 space-y-4" id="cartItemsList">
+      <!-- Added items will appear here dynamically -->
+    </div>
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderProducts();
-  updateCart();
-});
-</script>
+    <!-- Checkout Form (Collapsible / Accordion style when items in cart) -->
+    <div id="cartCheckoutSection" class="border-t border-cozy-border p-4 bg-stone-50 hidden">
+      <h4 class="font-bold text-stone-900 text-sm mb-3">📍 ข้อมูลผู้สั่งซื้อและการจัดส่ง</h4>
+      <form id="checkoutForm" onsubmit="handleCheckout(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">ชื่อ-นามสกุล ผู้รับ *</label>
+          <input type="text" id="custName" required placeholder="เช่น เจ๊อร รักษ์ดี" class="w-full bg-white border border-cozy-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#b45309] transition-all">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">เบอร์โทรศัพท์ติดต่อ *</label>
+          <input type="tel" id="custPhone" required placeholder="เช่น 0845001111" pattern="[0-9\-]{9,15}" class="w-full bg-white border border-cozy-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#b45309] transition-all">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">ที่อยู่จัดส่งสินค้าโดยละเอียด *</label>
+          <textarea id="custAddress" required rows="2" placeholder="บ้านเลขที่, ถนน, ตำบล, อำเภอ, จังหวัด, รหัสไปรษณีย์" class="w-full bg-white border border-cozy-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#b45309] transition-all"></textarea>
+        </div>
+        
+        <!-- Billing Summary -->
+        <div class="bg-white p-3 rounded-xl border border-cozy-border space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-stone-600">ค่าสินค้า</span>
+            <span id="cart-raw-subtotal" class="font-medium text-stone-800">฿0</span>
+          </div>
+          <div id="cart-combo-row" class="flex justify-between text-emerald-600 hidden">
+            <span>✨ ส่วนลดโปรจับคู่พิเศษ</span>
+            <span id="cart-combo-discount">-฿0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-600">ค่าจัดส่งด่วนพิเศษ (ซองคูลพัสดุ)</span>
+            <span id="cart-shipping-fee" class="font-medium text-stone-800">฿50</span>
+          </div>
+          <div class="flex justify-between border-t border-stone-100 pt-2 font-bold text-sm text-[#b45309]">
+            <span>ยอดสุทธิที่ต้องชำระ</span>
+            <span id="cart-final-total">฿0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95">
+          <span>✅ สั่งซื้อและไปหน้าชำระเงิน</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Empty state for Drawer -->
+    <div id="cartEmptyState" class="flex-grow flex flex-col items-center justify-center p-8 text-center space-y-4">
+      <span class="text-5xl">🐷</span>
+      <h4 class="font-bold text-stone-700 text-base">ตะกร้าของคุณยังว่างอยู่ค่ะ</h4>
+      <p class="text-xs text-cozy-muted max-w-[280px]">เลือกชมรายการสินค้าหรือสั่งเซ็ตสุดคุ้มของเจ๊อรเพื่อเริ่มสั่งซื้อนะคะ</p>
+      <button onclick="toggleCartDrawer()" class="bg-[#b45309] text-amber-50 px-5 py-2.5 rounded-xl font-bold text-sm shadow hover:bg-[#92400e] transition-colors">
+        กลับไปเลือกสินค้า
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ORDER INVOICE / RECEIPT MODAL -->
+  <div id="receiptModal" class="fixed inset-0 bg-stone-900/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cozy-border flex flex-col transform scale-95 transition-transform duration-300">
+      
+      <!-- Receipt Header -->
+      <div class="p-5 border-b border-stone-100 flex items-center justify-between bg-amber-50/50">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📝</span>
+          <h3 class="font-bold text-stone-900 text-lg">ใบสั่งซื้อกึ่งสำเร็จรูป</h3>
+        </div>
+        <button onclick="closeReceiptModal()" class="text-stone-400 hover:text-stone-600">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Printable/Copyable Receipt Content -->
+      <div class="p-6 space-y-5" id="receiptPrintableArea">
+        
+        <!-- Mini Header -->
+        <div class="text-center space-y-1">
+          <h4 class="text-md font-bold text-[#b45309]">หมูอาบแดด สูตรเจ๊อร</h4>
+          <p class="text-[11px] text-cozy-muted">ครัวบ้านไม้กลางหุบเขา อบอุ่น นุ่มฉ่ำ กลมกล่อม</p>
+          <p class="text-xs text-stone-500 font-mono" id="receiptOrderId">เลขที่ใบสั่งซื้อ: OR-9999</p>
+          <p class="text-xs text-stone-400" id="receiptDate"></p>
+        </div>
+
+        <!-- Ordered Items list -->
+        <div class="border-y border-dashed border-stone-200 py-3 space-y-2">
+          <span class="text-xs font-semibold text-stone-400">รายการสินค้า</span>
+          <div id="receiptItemsContainer" class="space-y-2 text-xs sm:text-sm">
+            <!-- Dynamic rows -->
+          </div>
+        </div>
+
+        <!-- Costs Summary -->
+        <div class="space-y-1.5 text-xs sm:text-sm text-stone-600 border-b border-stone-100 pb-3">
+          <div class="flex justify-between">
+            <span>ราคารวมสินค้า</span>
+            <span id="receiptRawSubtotal">฿0</span>
+          </div>
+          <div id="receiptComboDiscountRow" class="flex justify-between text-emerald-600 hidden">
+            <span>ส่วนลดโปรโมชั่นคู่คู่หู</span>
+            <span id="receiptComboDiscount">-฿0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>ค่าส่งด่วน</span>
+            <span id="receiptShippingFee">฿0</span>
+          </div>
+          <div class="flex justify-between font-bold text-[#b45309] text-base pt-1.5 border-t border-stone-100">
+            <span>ยอดชำระสุทธิ</span>
+            <span id="receiptFinalTotal">฿0</span>
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-xs space-y-1.5 text-stone-700">
+          <span class="block font-bold text-stone-900 text-sm mb-1">📍 ข้อมูลการจัดส่ง</span>
+          <div><strong class="text-stone-500">ชื่อผู้รับ:</strong> <span id="receiptCustName" class="font-medium text-stone-900"></span></div>
+          <div><strong class="text-stone-500">เบอร์โทรศัพท์:</strong> <span id="receiptCustPhone" class="font-medium text-stone-900"></span></div>
+          <div><strong class="text-stone-500">ที่อยู่จัดส่ง:</strong> <span id="receiptCustAddress" class="font-medium text-stone-900"></span></div>
+        </div>
+
+        <!-- QR PROMPTPAY SECTION -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 text-center space-y-3">
+          <span class="text-xs font-bold text-stone-700 block uppercase tracking-wider"> Scan QR Code หรือโอนพร้อมเพย์เพื่อชำระเงิน</span>
+          
+          <!-- Mock QR Code Box -->
+          <div class="w-36 h-36 bg-white mx-auto border border-amber-200 rounded-xl flex items-center justify-center relative overflow-hidden shadow-inner p-2">
+            <!-- PromptPay Mock Logo and QR -->
+            <div class="absolute top-1 bg-sky-900 text-white font-bold text-[8px] px-2 py-0.5 rounded">PromptPay</div>
+            <!-- Simple simulated QR design using SVG -->
+            <svg class="w-24 h-24 text-stone-800" viewBox="0 0 100 100" fill="currentColor">
+              <rect x="0" y="0" width="20" height="20" />
+              <rect x="5" y="5" width="10" height="10" fill="white" />
+              <rect x="80" y="0" width="20" height="20" />
+              <rect x="85" y="5" width="10" height="10" fill="white" />
+              <rect x="0" y="80" width="20" height="20" />
+              <rect x="5" y="85" width="10" height="10" fill="white" />
+              <rect x="35" y="35" width="30" height="30" />
+              <rect x="40" y="40" width="20" height="20" fill="white" />
+              <!-- random dot pixels -->
+              <rect x="25" y="10" width="5" height="5" />
+              <rect x="15" y="30" width="5" height="10" />
+              <rect x="45" y="15" width="10" height="5" />
+              <rect x="70" y="25" width="5" height="5" />
+              <rect x="10" y="50" width="15" height="5" />
+              <rect x="75" y="50" width="10" height="10" />
+              <rect x="55" y="70" width="15" height="10" />
+              <rect x="30" y="80" width="5" height="15" />
+              <rect x="85" y="75" width="10" height="5" />
+            </svg>
+          </div>
+
+          <div class="space-y-1">
+            <span class="block text-xs text-stone-500 font-medium">บัญชีพร้อมเพย์ (รับเงิน):</span>
+            <div class="flex items-center justify-center gap-1.5">
+              <span class="text-base font-bold text-stone-900 font-mono">084-500-1111</span>
+              <button onclick="copyPromptPay('0845001111')" class="bg-amber-100 hover:bg-amber-200 text-[#b45309] font-semibold text-[10px] px-2 py-1 rounded border border-amber-200 transition-colors">
+                คัดลอกเบอร์
+              </button>
+            </div>
+            <span class="block text-[11px] text-stone-400">ชื่อบัญชี: เจ๊อร ยอดดอยรักษ์ดี</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="p-5 border-t border-stone-100 bg-stone-50 flex flex-col sm:flex-row gap-2.5">
+        <button onclick="copyOrderSummaryToClipboard()" class="flex-1 bg-amber-50 hover:bg-amber-100 text-[#b45309] font-bold py-3 rounded-xl border border-amber-200 transition-colors flex items-center justify-center gap-1.5 text-xs sm:text-sm">
+          📋 <span>คัดลอกสรุปออเดอร์ (ส่งในแชท LINE)</span>
+        </button>
+        <a id="btnSendToLine" rel="noopener" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-1.5 text-xs sm:text-sm" data-link-removed aria-disabled="true" role="link" title="Link removed: its address didn't come from this conversation.">
+          <!-- Mini Line SVG -->
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.564.39.084.922.258 1.058.592.12.296.08.759.04 1.059l-.178 1.072c-.054.324-.262 1.267 1.127.691 1.39-.577 7.491-4.413 10.222-7.553C22.658 14.595 24 12.593 24 10.304z"/>
+          </svg>
+          <span>แจ้งชำระเงินทาง LINE</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LOOKUP ORDER STATUS MODAL -->
+  <div id="lookupModal" class="fixed inset-0 bg-stone-900/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-cozy-border space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <h4 class="font-bold text-stone-900 text-lg">🔍 เช็คสถานะการจัดส่งสินค้า</h4>
+        <button onclick="closeOrderLookup()" class="text-stone-400 hover:text-stone-600">✕</button>
+      </div>
+      
+      <p class="text-xs text-cozy-muted">
+        ใส่รหัสออเดอร์ OR-XXXX หรือเบอร์โทรศัพท์ของคุณ เพื่อตรวจสอบข้อมูลการส่งสินค้า:
+      </p>
+
+      <div class="space-y-3">
+        <input type="text" id="lookupQuery" placeholder="เช่น 0845001111 หรือ OR-1001" class="w-full bg-stone-50 border border-cozy-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#b45309]">
+        <button onclick="searchOrderStatus()" class="w-full bg-[#b45309] text-white py-2.5 rounded-xl font-bold text-sm hover:bg-[#92400e] transition-colors">
+          ค้นหาออเดอร์
+        </button>
+      </div>
+
+      <div id="lookupResult" class="hidden rounded-2xl p-4 bg-stone-50 border border-stone-200 text-xs sm:text-sm space-y-2">
+        <!-- Results populated here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CHAT COMPONENT (LINE FLOATING CHAT BUBBLE) -->
+  <div id="lineBubbleContainer" class="fixed bottom-16 sm:bottom-5 right-5 z-50 flex flex-col items-end gap-2 pointer-events-none">
+    
+    <!-- TIMED CHAT POPUP WORDING BUBBLE -->
+    <div id="lineSpeechBubble" class="bg-white text-stone-800 border border-amber-200 px-4 py-3 rounded-2xl shadow-xl max-w-[260px] relative pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-500 scale-95 flex flex-col gap-1.5">
+      <!-- Speech arrow pointer -->
+      <div class="absolute bottom-[-6px] right-6 w-3 h-3 bg-white border-r border-b border-amber-200 transform rotate-45"></div>
+      
+      <!-- Speech header + close button -->
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-bold text-xs sm:text-sm text-[#b45309] flex items-center gap-1">🐷 เจ๊อร ครัวบ้านไม้</span>
+        <button onclick="closeSpeechBubble(event)" class="text-stone-400 hover:text-stone-700 text-xs p-1" aria-label="ปิดกล่องข้อความ">✕</button>
+      </div>
+      
+      <!-- Speech text -->
+      <p class="text-xs text-stone-600 leading-relaxed">
+        มีอะไรให้เจ๊อรช่วยแนะนำไหมคะ? ทักมาปรึกษาเรื่องรสชาติหรือวิธีปรุงได้เลยน้า ยินดีบริการค่ะ ❤️
+      </p>
+
+      <!-- Click to chat quick action -->
+      <a rel="noopener" class="bg-emerald-600 text-white font-bold text-[10px] py-1.5 px-3 rounded-lg text-center shadow-sm hover:bg-emerald-700 transition-colors" data-link-removed aria-disabled="true" role="link" title="Link removed: its address didn't come from this conversation.">
+        ทักแชทคุยกับเจ๊อร
+      </a>
+    </div>
+
+    <!-- FLOATING GREEN GREEN BUTTON with dot badge -->
+    <a rel="noopener" onclick="closeSpeechBubble(null)" class="pointer-events-auto relative w-14 h-14 bg-emerald-500 hover:bg-emerald-600 rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-105 transition-all group duration-300" aria-label="คุยแชท LINE กับเจ๊อร" data-link-removed aria-disabled="true" role="link" title="Link removed: its address didn't come from this conversation.">
+      <!-- Pulsing Number 1 Badge -->
+      <div class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-md animate-pulse-custom">1</div>
+      
+      <!-- Simple Line Vector -->
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.564.39.084.922.258 1.058.592.12.296.08.759.04 1.059l-.178 1.072c-.054.324-.262 1.267 1.127.691 1.39-.577 7.491-4.413 10.222-7.553C22.658 14.595 24 12.593 24 10.304z"/>
+      </svg>
+    </a>
+
+  </div>
+
+  <script>
+    // CORE SYSTEM DATA CONFIGURATIONS
+    // PRODUCTS Array containing only Jay Or specs
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'p1',
+        name_th: 'หมูแดดเดียวสูตรเจ๊อร (300g)',
+        name_en: 'Sun-Dried Pork (300g)',
+        cat_th: '⭐ สินค้าหลักยอดนิยม',
+        desc_th: 'น้ำหนักสุทธิ 300 กรัม · เนื้อสะโพกคัดพิเศษ มันน้อย นุ่มชุ่มฉ่ำ หมักด้วยซอสสูตรดั้งเดิมเจ๊อร รสชาติหวานเค็มกลมกล่อม ไร้สารกันบูด ซีลสุญญากาศสดใหม่พร้อมส่งค่ะ',
+        price: 189,
+        img: 'images/p1.jpg',
+        fallbackImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+        available: true
+      },
+      {
+        id: 'p2',
+        name_th: 'แคปหมูกรอบ (100g)',
+        name_en: 'Crispy Pork Rinds (100g)',
+        cat_th: '🥓 ของเคียงยอดฮิต',
+        desc_th: 'น้ำหนักสุทธิ 100 กรัม · แคปหมูกรอบฟูแผ่นสวย ทอดใหม่สด สะอาด ไร้กลิ่นหืน เค็มกะทัดรัดพอดีคำ เคี้ยวกรุบกรอบเคียงคู่กับหมูแดดเดียวได้อร่อยที่สุด',
+        price: 89,
+        img: 'images/p2.jpg',
+        fallbackImg: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80',
+        available: true
+      },
+      {
+        id: 'p3',
+        name_th: 'น้ำพริกกากหมู (200g)',
+        name_en: 'Northern Chili Paste (200g)',
+        cat_th: '🌶️ ซอสจิ้มรสเด็ด',
+        desc_th: 'น้ำหนักสุทธิ 200 กรัม · น้ำพริกกากหมูคั่วพริกหอมอร่อย กากหมูชิ้นโตคัดเกรดกรุบกรอบ รสชาติเหนือแท้ๆ เผ็ดหวานเผ็ดพอดีคำ คลุกข้าวร้อนๆ อร่อยพรีเมียมค่ะ',
+        price: 129,
+        img: 'images/p3.jpg',
+        fallbackImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
+        available: true
+      }
+    ];
+
+    // BUNDLE PRODUCTS Configurations
+    const BUNDLES = [
+      {
+        id: 'b1',
+        name: 'เซ็ตครบเครื่องเมืองเหนือ 🏔️',
+        desc: 'รวมของเด็ดขายดีประจำครัวครบชุด อย่างละ 1 รายการ ทานคู่กันอร่อยลงตัวสุดๆ พร้อมส่งฟรีด่วนถึงหน้าบ้าน',
+        items: [
+          { id: 'p1', qty: 1, name: 'หมูแดดเดียวสูตรเจ๊อร 300g' },
+          { id: 'p2', qty: 1, name: 'แคปหมูกรอบ 100g' },
+          { id: 'p3', qty: 1, name: 'น้ำพริกกากหมู 200g' }
+        ],
+        regularPrice: 457, // 189 + 89 + 129 + 50 shipping
+        promoPrice: 397,
+        saving: 60,
+        tag: 'ขายดีอันดับ 1 🔥'
+      },
+      {
+        id: 'b2',
+        name: 'เซ็ตตุนติดตู้เย็น (หมู 3 แพ็ค) 🥩',
+        desc: 'เซ็ตสุดคุ้มสำหรับคนรักหมูอาบแดด จัดเต็มหมูแดดเดียวสูตรเจ๊อรขนาด 300g รวม 3 แพ็คเต็มอิ่ม พร้อมฟรีค่าจัดส่งพรีเมียม',
+        items: [
+          { id: 'p1', qty: 3, name: 'หมูแดดเดียวสูตรเจ๊อร 300g' }
+        ],
+        regularPrice: 617, // 189*3 = 567 + 50 shipping
+        promoPrice: 567,
+        saving: 50,
+        tag: 'ตุนไว้คุ้มกว่า ⭐️'
+      }
+    ];
+
+    // SYSTEM STATE
+    let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    let cart = {}; // product_id -> quantity
+    let mockOrdersList = []; // Simulated orders database
+
+    // INITIALIZATION ON DOM LOAD
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load saved state or default
+      loadSavedState();
+      renderProducts();
+      renderBundles();
+      updateCartUI();
+
+      // Start the Timed Floating Chat Speech Bubble popup
+      initLineSpeechBubble();
+    });
+
+    // LOAD / SAVE STATES IN MEMORY & LOCALSTORAGE
+    function loadSavedState() {
+      try {
+        const savedStock = localStorage.getItem('mooaabdad_stock');
+        if (savedStock) {
+          const parsed = JSON.parse(savedStock);
+          PRODUCTS.forEach(p => {
+            if (typeof parsed[p.id] !== 'undefined') {
+              p.available = parsed[p.id];
+            }
+          });
+        }
+        
+        // Sync checkboxes in Admin panel
+        PRODUCTS.forEach(p => {
+          const cb = document.getElementById(`toggle-stock-${p.id}`);
+          if (cb) cb.checked = p.available;
+          updateAdminBadge(p.id, p.available);
+        });
+
+        const savedOrders = localStorage.getItem('mooaabdad_orders');
+        if (savedOrders) {
+          mockOrdersList = JSON.parse(savedOrders);
+        }
+      } catch (e) {
+        console.warn('LocalStorage not accessible', e);
+      }
+    }
+
+    function saveStockState() {
+      try {
+        const stockObj = {};
+        PRODUCTS.forEach(p => stockObj[p.id] = p.available);
+        localStorage.setItem('mooaabdad_stock', JSON.stringify(stockObj));
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem('mooaabdad_orders', JSON.stringify(mockOrdersList));
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    // RENDER MAIN SINGLE PRODUCTS IN CATALOG
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+
+      grid.innerHTML = PRODUCTS.map(p => {
+        const qty = cart[p.id] || 0;
+        const isOutOfStock = !p.available;
+        
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden border ${isOutOfStock ? 'border-stone-200' : 'border-cozy-border'} shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${isOutOfStock ? 'opacity-80' : ''}">
+            
+            <!-- Image Area -->
+            <div class="relative overflow-hidden aspect-[4/3] bg-stone-100">
+              <img src="${p.img}" onerror="this.onerror=null; this.src='${p.fallbackImg}'" alt="${p.name_th}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+              ${isOutOfStock ? `
+                <div class="absolute inset-0 bg-stone-900/60 flex items-center justify-center backdrop-blur-[2px]">
+                  <span class="bg-red-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full uppercase tracking-wider shadow-lg">❌ สินค้าหมดชั่วคราว</span>
+                </div>
+              ` : ''}
+              <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-lg px-2.5 py-1 border border-amber-200">
+                <span class="text-xs font-bold text-[#b45309]">${p.cat_th.split(' ')[0]} ${p.cat_th.split(' ')[1] || ''}</span>
+              </div>
+            </div>
+
+            <!-- Details -->
+            <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-md sm:text-lg font-bold text-stone-900 leading-snug">${p.name_th}</h3>
+                <p class="text-xs text-stone-500 mt-0.5 font-medium">${p.name_en}</p>
+                <p class="text-xs text-cozy-muted mt-2 leading-relaxed line-clamp-3">${p.desc_th}</p>
+              </div>
+
+              <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-stone-400 block font-medium">ราคาพิเศษ</span>
+                  <span class="text-xl sm:text-2xl font-bold text-[#b45309] font-mono">฿${p.price}</span>
+                </div>
+
+                <!-- Add / Control buttons -->
+                <div>
+                  ${isOutOfStock ? `
+                    <button disabled class="bg-stone-200 text-stone-400 font-semibold px-4 py-2 rounded-xl text-xs cursor-not-allowed">
+                      ของหมดชั่วคราว
+                    </button>
+                  ` : qty > 0 ? `
+                    <div class="flex items-center gap-2.5 bg-amber-50 rounded-xl p-1 border border-amber-200">
+                      <button onclick="changeQty('${p.id}', -1)" class="w-7 h-7 bg-white hover:bg-amber-100 text-stone-800 font-bold rounded-lg shadow-sm flex items-center justify-center transition-colors">
+                        －
+                      </button>
+                      <span class="w-6 text-center font-bold text-sm text-[#b45309] font-mono">${qty}</span>
+                      <button onclick="changeQty('${p.id}', 1)" class="w-7 h-7 bg-white hover:bg-amber-100 text-stone-800 font-bold rounded-lg shadow-sm flex items-center justify-center transition-colors">
+                        ＋
+                      </button>
+                    </div>
+                  ` : `
+                    <button onclick="addToCart('${p.id}')" class="bg-[#b45309] hover:bg-[#92400e] text-amber-50 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm hover:shadow active:scale-95 transition-all flex items-center gap-1">
+                      <span>🛒 ใส่ตะกร้า</span>
+                    </button>
+                  `}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    // RENDER SPECIAL DISCOUNT PROMOTIONAL BUNDLE CARDS
+    function renderBundles() {
+      const grid = document.getElementById('bundleGrid');
+      if (!grid) return;
+
+      grid.innerHTML = BUNDLES.map(b => {
+        // Check if any constituent item is currently flagged Out of Stock
+        const containsOutOfStockItem = b.items.some(item => {
+          const prodObj = PRODUCTS.find(p => p.id === item.id);
+          return prodObj ? !prodObj.available : true;
+        });
+
+        return `
+          <div class="bg-amber-50/50 rounded-3xl p-6 border ${containsOutOfStockItem ? 'border-stone-200' : 'border-amber-200/80'} relative flex flex-col justify-between shadow-sm hover:shadow-md transition-all ${containsOutOfStockItem ? 'opacity-85' : ''}">
+            
+            <!-- Floating tag if present -->
+            ${b.tag ? `
+              <div class="absolute -top-3 left-6 bg-[#b45309] text-amber-50 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                ${b.tag}
+              </div>
+            ` : ''}
+
+            <div class="space-y-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="text-md sm:text-lg font-bold text-stone-900">${b.name}</h3>
+                  <p class="text-xs text-cozy-muted mt-1 leading-relaxed">${b.desc}</p>
+                </div>
+              </div>
+
+              <!-- List of products in bundle -->
+              <div class="bg-white/80 border border-amber-100 rounded-2xl p-4 space-y-2.5">
+                ${b.items.map(item => {
+                  const prodObj = PRODUCTS.find(p => p.id === item.id);
+                  const isItemOut = prodObj ? !prodObj.available : true;
+                  return `
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="text-stone-700 flex items-center gap-1.5 font-medium">
+                        🐷 ${prodObj ? prodObj.name_th : item.name} 
+                        <span class="text-[#b45309] font-bold">× ${item.qty}</span>
+                      </span>
+                      ${isItemOut ? `
+                        <span class="text-red-500 font-bold text-[10px] bg-red-50 px-1.5 py-0.5 rounded border border-red-200">ของหมดชั่วคราว</span>
+                      ` : `
+                        <span class="text-stone-400 font-mono">฿${(prodObj ? prodObj.price : 0) * item.qty}</span>
+                      `}
+                    </div>
+                  `;
+                }).join('')}
+                
+                <div class="flex items-center justify-between text-[11px] text-stone-500 border-t border-amber-100/60 pt-2 font-semibold">
+                  <span>✨ ฟรีค่าจัดส่งด่วน</span>
+                  <span class="text-stone-400 line-through">ปกติ ฿50</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prices & Action Button -->
+            <div class="pt-5 mt-6 border-t border-amber-100/60 flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-stone-400 line-through font-mono">ปกติ ฿${b.regularPrice}</span>
+                  <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">ประหยัด ฿${b.saving}</span>
+                </div>
+                <span class="text-xl sm:text-2xl font-bold text-[#b45309] font-mono">฿${b.promoPrice}</span>
+                <span class="text-[10px] text-stone-400 block font-medium">สุทธิ (รวมส่งฟรี)</span>
+              </div>
+
+              <div>
+                ${containsOutOfStockItem ? `
+                  <button disabled class="bg-stone-200 text-stone-400 font-semibold px-4 py-3 rounded-xl text-xs cursor-not-allowed">
+                    จัดโปรโมชั่นไม่ได้ชั่วคราว
+                  </button>
+                ` : `
+                  <button onclick="addBundleToCart('${b.id}')" class="bg-[#b45309] hover:bg-[#92400e] text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center gap-1">
+                    <span>🎁 เลือกเซ็ตนี้</span>
+                  </button>
+                `}
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    // UPDATE CART CALCULATIONS AND MAIN CART UI
+    function updateCartUI() {
+      const itemsList = document.getElementById('cartItemsList');
+      const emptyState = document.getElementById('cartEmptyState');
+      const checkoutSection = document.getElementById('cartCheckoutSection');
+      const badge = document.getElementById('cart-badge');
+      
+      const stickyTotal = document.getElementById('mobile-sticky-total');
+      const stickyQty = document.getElementById('mobile-sticky-qty');
+      const stickyBar = document.getElementById('mobileStickyBar');
+
+      let cartItemCount = 0;
+      let rawSubtotal = 0;
+
+      // Count quantities in cart
+      Object.keys(cart).forEach(id => {
+        const qty = cart[id];
+        cartItemCount += qty;
+        
+        const prodObj = PRODUCTS.find(p => p.id === id);
+        if (prodObj) {
+          rawSubtotal += prodObj.price * qty;
+        }
+      });
+
+      // Update basic badges
+      if (badge) {
+        badge.textContent = cartItemCount;
+        if (cartItemCount > 0) {
+          badge.classList.remove('scale-0');
+          badge.classList.add('scale-100');
+        } else {
+          badge.classList.add('scale-0');
+        }
+      }
+      
+      // Update sticky mobile bar details
+      if (stickyQty) stickyQty.textContent = cartItemCount;
+      if (stickyTotal) stickyTotal.textContent = `฿${rawSubtotal}`;
+      
+      if (stickyBar) {
+        if (cartItemCount > 0) {
+          stickyBar.classList.remove('translate-y-full');
+          stickyBar.classList.add('translate-y-0');
+        } else {
+          stickyBar.classList.remove('translate-y-0');
+          stickyBar.classList.add('translate-y-full');
+        }
+      }
+
+      if (cartItemCount === 0) {
+        if (itemsList) itemsList.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        if (checkoutSection) checkoutSection.classList.add('hidden');
+        
+        // Hide free shipping banners or reset
+        updateFreeShippingBanner(0, 0);
+        return;
+      }
+
+      // If items exist, render them inside the cart drawer
+      if (emptyState) emptyState.classList.add('hidden');
+      if (checkoutSection) checkoutSection.classList.remove('hidden');
+
+      if (itemsList) {
+        itemsList.innerHTML = Object.keys(cart).map(id => {
+          const qty = cart[id];
+          const p = PRODUCTS.find(prod => prod.id === id);
+          if (!p) return '';
+          
+          return `
+            <div class="flex items-center gap-3 py-3 border-b border-stone-100">
+              <img src="${p.img}" onerror="this.onerror=null; this.src='${p.fallbackImg}'" alt="${p.name_th}" class="w-14 h-14 object-cover rounded-xl border border-stone-200">
+              <div class="flex-grow">
+                <h5 class="text-xs sm:text-sm font-bold text-stone-800 leading-snug line-clamp-1">${p.name_th}</h5>
+                <span class="text-xs text-[#b45309] font-bold font-mono">฿${p.price}</span>
+              </div>
+              <div class="flex items-center gap-1.5 bg-stone-100 rounded-lg p-1">
+                <button onclick="changeQty('${id}', -1)" class="w-6 h-6 bg-white hover:bg-amber-50 text-stone-800 font-bold rounded shadow-sm text-xs flex items-center justify-center">-</button>
+                <span class="w-5 text-center text-xs font-bold text-stone-700 font-mono">${qty}</span>
+                <button onclick="changeQty('${id}', 1)" class="w-6 h-6 bg-white hover:bg-amber-50 text-stone-800 font-bold rounded shadow-sm text-xs flex items-center justify-center">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // PROMO CALCULATIONS
+      // Rule 1: Combo Discount (Pairing Pork P1 and Cap Moo P2 together earns -฿10)
+      let comboDiscount = 0;
+      if (cart['p1'] && cart['p2']) {
+        const pairs = Math.min(cart['p1'], cart['p2']);
+        comboDiscount = pairs * 10;
+      }
+
+      // Rule 2: Free Shipping (buy >= 3 items and price >= 350 Baht after combo discount)
+      let shippingFee = 50;
+      let finalTotal = rawSubtotal - comboDiscount;
+      
+      const qualifiesFreeShipping = (cartItemCount >= 3 && finalTotal >= 350);
+      if (qualifiesFreeShipping) {
+        shippingFee = 0;
+      }
+
+      // Update Free Shipping progress values
+      updateFreeShippingBanner(cartItemCount, finalTotal);
+
+      // Render Cost Summary In Checkout Drawer
+      document.getElementById('cart-raw-subtotal').textContent = `฿${rawSubtotal}`;
+      
+      const comboRow = document.getElementById('cart-combo-row');
+      const comboDisp = document.getElementById('cart-combo-discount');
+      if (comboDiscount > 0) {
+        comboRow.classList.remove('hidden');
+        comboDisp.textContent = `-฿${comboDiscount}`;
+      } else {
+        comboRow.classList.add('hidden');
+      }
+
+      document.getElementById('cart-shipping-fee').textContent = shippingFee === 0 ? 'ส่งฟรีทั่วไทย 🚚' : `฿${shippingFee}`;
+      document.getElementById('cart-final-total').textContent = `฿${finalTotal + shippingFee}`;
+    }
+
+    // UPDATE FREE SHIPPING LIVE PROGRESS BAR
+    function updateFreeShippingBanner(itemCount, totalMoney) {
+      const bannerText = document.getElementById('shipping-banner-text');
+      const bannerProgress = document.getElementById('shipping-banner-progress');
+      const bannerStatus = document.getElementById('shipping-banner-status');
+
+      const cartMessage = document.getElementById('cart-promo-message');
+      const cartProgress = document.getElementById('cart-promo-progress');
+
+      if (itemCount === 0) {
+        if (bannerText) bannerText.textContent = 'สั่งซื้อสินค้าชิ้นใดก็ได้ 3 ชิ้นขึ้นไป และยอดรวมครบ ฿350 จัดส่งฟรีทั่วไทยทันที!';
+        if (bannerProgress) bannerProgress.style.width = '0%';
+        if (bannerStatus) bannerStatus.textContent = '(ซื้อเพิ่มอีก 3 ชิ้น)';
+        return;
+      }
+
+      // Free shipping threshold criteria:
+      // Count >= 3 AND totalMoney >= 350
+      let qtyPercent = (itemCount / 3) * 100;
+      if (qtyPercent > 100) qtyPercent = 100;
+
+      let moneyPercent = (totalMoney / 350) * 100;
+      if (moneyPercent > 100) moneyPercent = 100;
+
+      // Combined minimum progress
+      const totalPercent = Math.min(qtyPercent, moneyPercent);
+
+      let msg = '';
+      let cartMsg = '';
+
+      if (itemCount >= 3 && totalMoney >= 350) {
+        msg = '🎉 ยินดีด้วยค่ะ! ออเดอร์ของคุณได้รับสิทธิ์จัดส่งพรีเมียม ฟรีค่าส่ง ฿50 ทั่วประเทศไทยแล้ว!';
+        cartMsg = '🎉 ออเดอร์นี้ได้รับสิทธิ์จัดส่งฟรีทั่วประเทศแล้วค่ะ!';
+        if (bannerStatus) bannerStatus.textContent = '(ครบเงื่อนไขแล้ว!)';
+      } else {
+        const itemsNeeded = Math.max(0, 3 - itemCount);
+        const cashNeeded = Math.max(0, 350 - totalMoney);
+        
+        let needStr = [];
+        if (itemsNeeded > 0) needStr.push(`เพิ่มอีกอย่างน้อย ${itemsNeeded} ชิ้น`);
+        if (cashNeeded > 0) needStr.push(`ยอดเงินเพิ่มอีก ฿${cashNeeded}`);
+        
+        msg = `🚚 ซื้อสินค้า${needStr.join(' และ ')} เพื่อรับสิทธิ์ "จัดส่งฟรีพรีเมียมทั่วไทย" (ประหยัดค่าส่ง ฿50)`;
+        cartMsg = `ซื้อสินค้า${needStr.join(' และ ')} เพื่อรับสิทธิ์ส่งฟรี!`;
+        if (bannerStatus) {
+          bannerStatus.textContent = itemsNeeded > 0 ? `(เพิ่มอีก ${itemsNeeded} ชิ้น)` : `(เพิ่มอีก ฿${cashNeeded})`;
+        }
+      }
+
+      if (bannerText) bannerText.textContent = msg;
+      if (bannerProgress) bannerProgress.style.width = `${totalPercent}%`;
+
+      if (cartMessage) cartMessage.textContent = cartMsg;
+      if (cartProgress) cartProgress.style.width = `${totalPercent}%`;
+    }
+
+    // INTERACTIVE PRODUCT QUANTITY MODIFIERS
+    function changeQty(id, delta) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod || !prod.available) return;
+
+      const current = cart[id] || 0;
+      const next = current + delta;
+      
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+
+      renderProducts();
+      updateCartUI();
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod || !prod.available) return;
+
+      cart[id] = (cart[id] || 0) + 1;
+      
+      renderProducts();
+      updateCartUI();
+      
+      // Auto open cart drawer when adding item for clean UX
+      const drawer = document.getElementById('cartDrawer');
+      if (drawer && drawer.classList.contains('translate-x-full')) {
+        toggleCartDrawer();
+      }
+    }
+
+    // ADD ENTIRE SPECIAL BUNDLE TO CART
+    function addBundleToCart(bundleId) {
+      const b = BUNDLES.find(bundle => bundle.id === bundleId);
+      if (!b) return;
+
+      // Add each item in the bundle
+      b.items.forEach(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        if (prod && prod.available) {
+          cart[item.id] = (cart[item.id] || 0) + item.qty;
+        }
+      });
+
+      renderProducts();
+      updateCartUI();
+
+      // Smooth scroll to top and slide open cart drawer
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toggleCartDrawer();
+    }
+
+    // DRAWER / NAVIGATION TOGGLES
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartDrawerOverlay');
+      if (!drawer) return;
+
+      if (drawer.classList.contains('translate-x-full')) {
+        drawer.classList.remove('translate-x-full');
+        if (overlay) {
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100');
+        }
+      } else {
+        drawer.classList.add('translate-x-full');
+        if (overlay) {
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          overlay.classList.remove('opacity-100');
+        }
+      }
+    }
+
+    function toggleMobileNav() {
+      const mNav = document.getElementById('mobile-nav');
+      if (mNav) mNav.classList.toggle('hidden');
+    }
+
+    // ADMIN STOCK SYSTEM SIMULATOR TOGGLE
+    function toggleAdminPanel() {
+      const panel = document.getElementById('admin-panel');
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    function toggleStock(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+
+      const checkbox = document.getElementById(`toggle-stock-${productId}`);
+      if (!checkbox) return;
+
+      prod.available = checkbox.checked;
+      
+      // If item becomes out of stock, remove it from cart
+      if (!prod.available && cart[productId]) {
+        delete cart[productId];
+      }
+
+      saveStockState();
+      updateAdminBadge(productId, prod.available);
+      renderProducts();
+      renderBundles();
+      updateCartUI();
+    }
+
+    function updateAdminBadge(productId, isAvailable) {
+      const statusBadge = document.getElementById(`admin-stock-status-${productId}`);
+      if (statusBadge) {
+        if (isAvailable) {
+          statusBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700';
+          statusBadge.textContent = 'พร้อมจำหน่าย';
+        } else {
+          statusBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-700';
+          statusBadge.textContent = 'สินค้าหมด';
+        }
+      }
+    }
+
+    // MOCK SUBMIT / CHECKOUT HANDLING
+    function handleCheckout(event) {
+      event.preventDefault();
+      
+      const cName = document.getElementById('custName').value.trim();
+      const cPhone = document.getElementById('custPhone').value.trim();
+      const cAddress = document.getElementById('custAddress').value.trim();
+
+      if (!cName || !cPhone || !cAddress) {
+        alert('กรุณากรอกข้อมูลให้ครบถ้วนด้วยนะคะ');
+        return;
+      }
+
+      // Generate random order ID
+      const orderId = `OR-${Math.floor(1000 + Math.random() * 9000)}`;
+      const orderDateString = new Date().toLocaleString('th-TH', { hour12: false });
+
+      // Calculate totals for invoice representation
+      let rawSubtotal = 0;
+      const orderItems = [];
+
+      Object.keys(cart).forEach(id => {
+        const qty = cart[id];
+        const p = PRODUCTS.find(prod => prod.id === id);
+        if (p) {
+          rawSubtotal += p.price * qty;
+          orderItems.push({
+            id: p.id,
+            name: p.name_th,
+            qty: qty,
+            price: p.price
+          });
+        }
+      });
+
+      let comboDiscount = 0;
+      if (cart['p1'] && cart['p2']) {
+        const pairs = Math.min(cart['p1'], cart['p2']);
+        comboDiscount = pairs * 10;
+      }
+
+      let shippingFee = (orderItems.reduce((acc, x) => acc + x.qty, 0) >= 3 && (rawSubtotal - comboDiscount) >= 350) ? 0 : 50;
+      const finalTotal = rawSubtotal - comboDiscount + shippingFee;
+
+      const orderObj = {
+        orderId,
+        date: orderDateString,
+        custName: cName,
+        custPhone: cPhone,
+        custAddress: cAddress,
+        items: orderItems,
+        rawSubtotal,
+        comboDiscount,
+        shippingFee,
+        finalTotal,
+        status: 'รอยืนยันการโอนเงิน'
+      };
+
+      // Save to mock DB
+      mockOrdersList.push(orderObj);
+      saveOrders();
+
+      // Fill and display the receipt modal
+      document.getElementById('receiptOrderId').textContent = `เลขที่ใบสั่งซื้อ: ${orderId}`;
+      document.getElementById('receiptDate').textContent = orderDateString;
+      
+      const container = document.getElementById('receiptItemsContainer');
+      container.innerHTML = orderItems.map(item => `
+        <div class="flex justify-between">
+          <span class="text-stone-700">🐷 ${item.name} × ${item.qty}</span>
+          <span class="font-mono text-stone-800 font-medium">฿${item.price * item.qty}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('receiptRawSubtotal').textContent = `฿${rawSubtotal}`;
+      
+      const recComboRow = document.getElementById('receiptComboDiscountRow');
+      const recComboVal = document.getElementById('receiptComboDiscount');
+      if (comboDiscount > 0) {
+        recComboRow.classList.remove('hidden');
+        recComboVal.textContent = `-฿${comboDiscount}`;
+      } else {
+        recComboRow.classList.add('hidden');
+      }
+
+      document.getElementById('receiptShippingFee').textContent = shippingFee === 0 ? 'ส่งฟรีทั่วไทย 🚚' : `฿${shippingFee}`;
+      document.getElementById('receiptFinalTotal').textContent = `฿${finalTotal}`;
+
+      document.getElementById('receiptCustName').textContent = cName;
+      document.getElementById('receiptCustPhone').textContent = cPhone;
+      document.getElementById('receiptCustAddress').textContent = cAddress;
+
+      // Close cart drawer, reset form and local memory cart state
+      toggleCartDrawer();
+      document.getElementById('checkoutForm').reset();
+      cart = {};
+      renderProducts();
+      updateCartUI();
+
+      // Show the beautiful modal with scan prompts
+      const modal = document.getElementById('receiptModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // COPY PROMPTPAY NUMBER TO CLIPBOARD
+    function copyPromptPay(number) {
+      navigator.clipboard.writeText(number).then(() => {
+        alert('📋 คัดลอกเบอร์พร้อมเพย์ "084-500-1111" สำเร็จแล้วค่ะ!');
+      }).catch(err => {
+        console.error(err);
+      });
+    }
+
+    // COPY ORDER DETAILS SUMMARY FOR LINE MESSAGE SENDING
+    function copyOrderSummaryToClipboard() {
+      const orderIdStr = document.getElementById('receiptOrderId').textContent;
+      const dateStr = document.getElementById('receiptDate').textContent;
+      const subtotalStr = document.getElementById('receiptRawSubtotal').textContent;
+      const comboDispStr = document.getElementById('receiptComboDiscount').textContent;
+      const shipStr = document.getElementById('receiptShippingFee').textContent;
+      const finalStr = document.getElementById('receiptFinalTotal').textContent;
+
+      const cName = document.getElementById('receiptCustName').textContent;
+      const cPhone = document.getElementById('receiptCustPhone').textContent;
+      const cAddress = document.getElementById('receiptCustAddress').textContent;
+
+      // Collect items from view
+      const itemLines = [];
+      const itemDivs = document.getElementById('receiptItemsContainer').children;
+      for (let i = 0; i < itemDivs.length; i++) {
+        itemLines.push(itemDivs[i].textContent.trim().replace(/\s+/g, ' '));
+      }
+
+      const summaryText = `🐷 สรุปคำสั่งซื้อ "หมูอาบแดด สูตรเจ๊อร"
+---------------------------
+${orderIdStr}
+วันที่สั่งซื้อ: ${dateStr}
+
+รายการสินค้า:
+${itemLines.map((line, idx) => `  ${idx + 1}. ${line}`).join('\n')}
+
+รายละเอียดค่าใช้จ่าย:
+- รวมค่าสินค้า: ${subtotalStr}
+${parseFloat(comboDispStr.replace(/[^0-9]/g, '')) > 0 ? `- ส่วนลดคู่หู: ${comboDispStr}\n` : ''}- ค่าส่งด่วนพรีเมียม: ${shipStr}
+- ยอดสุทธิที่ต้องโอน: ${finalStr}
+
+📍 ข้อมูลผู้สั่งซื้อและการจัดส่ง:
+- ชื่อผู้รับ: ${cName}
+- เบอร์โทรศัพท์: ${cPhone}
+- ที่อยู่จัดส่ง: ${cAddress}
+
+*ลูกค้าโอนเงินเข้าเบอร์พร้อมเพย์ 084-500-1111 แล้วสามารถส่งสลิปหลักฐานการโอนที่แชทนี้ได้เลยนะคะ เจ๊อรจะรีบแพ็คส่งด่วนให้ค่ะ ❤️`;
+
+      navigator.clipboard.writeText(summaryText).then(() => {
+        alert('📋 คัดลอกสรุปออเดอร์เรียบร้อยแล้วค่ะ! สามารถเปิดแชท LINE แล้วกด "วาง (Paste)" เพื่อส่งข้อความได้เลยน้า');
+      }).catch(err => {
+        console.error(err);
+      });
+    }
+
+    // TIMED CHAT POPUP (LINE FLOATING CHAT BUBBLE)
+    function initLineSpeechBubble() {
+      // Auto pop up dialogue after 4 seconds
+      setTimeout(() => {
+        const bubble = document.getElementById('lineSpeechBubble');
+        if (bubble) {
+          bubble.classList.remove('opacity-0', 'scale-95', 'translate-y-2');
+          bubble.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+        }
+      }, 4000);
+    }
+
+    function closeSpeechBubble(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const bubble = document.getElementById('lineSpeechBubble');
+      if (bubble) {
+        bubble.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+        bubble.classList.add('opacity-0', 'scale-95', 'translate-y-2');
+      }
+    }
+
+    // LOOKUP ORDER STATUS
+    function openOrderLookup() {
+      document.getElementById('lookupModal').classList.remove('hidden');
+    }
+
+    function closeOrderLookup() {
+      document.getElementById('lookupModal').classList.add('hidden');
+      document.getElementById('lookupResult').classList.add('hidden');
+      document.getElementById('lookupQuery').value = '';
+    }
+
+    function searchOrderStatus() {
+      const query = document.getElementById('lookupQuery').value.trim();
+      const resultBox = document.getElementById('lookupResult');
+      if (!query) return;
+
+      resultBox.classList.remove('hidden');
+
+      // Search matching mock orders
+      const matched = mockOrdersList.find(o => 
+        o.orderId.toLowerCase() === query.toLowerCase() || 
+        o.custPhone.replace(/[^0-9]/g, '') === query.replace(/[^0-9]/g, '')
+      );
+
+      if (matched) {
+        resultBox.innerHTML = `
+          <div class="text-[#b45309] font-bold text-sm">✓ ออเดอร์พบในระบบแล้วค่ะ!</div>
+          <div class="mt-2 text-stone-700 font-mono text-[11px] border-b border-stone-200 pb-1.5">
+            รหัส: ${matched.orderId}<br>
+            วันที่: ${matched.date}<br>
+            ยอดโอน: ฿${matched.finalTotal}
+          </div>
+          <div class="mt-2 text-xs">
+            <span class="font-bold text-stone-800">สถานะล่าสุด:</span> 
+            <span class="bg-amber-100 text-[#b45309] font-bold px-2 py-0.5 rounded-full text-[10px]">${matched.status}</span>
+          </div>
+          <p class="text-[10px] text-stone-500 mt-2">
+            *เจ๊อรอยู่ระหว่างรอตรวจสอบสลิปและคัดกรองออเดอร์เพื่อแพ็คขึ้นรถห้องเย็นจัดส่งค่ะ ทักไลน์มาคอนเฟิร์มออเดอร์อีกทีได้เลยนะค้า
+          </p>
+        `;
+      } else {
+        resultBox.innerHTML = `
+          <div class="text-stone-500 font-bold text-sm">❌ ไม่พบข้อมูลใบสั่งซื้อ</div>
+          <p class="text-xs text-stone-500 mt-1">
+            หากคุณเพิ่งจดสิทธิการสั่งซื้อ หรือใส่ข้อมูลผิดพลาด ลองตรวจสอบรหัส OR-XXXX หรือเบอร์โทรศัพท์อีกครั้ง หรือทักแชทสอบถามเจ๊อรโดยตรงได้ตลอด 24 ชม. ค่ะ
+          </p>
+        `;
+      }
+    }
+  </script>
 </body>
 </html>
