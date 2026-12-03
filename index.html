@@ -120,16 +120,16 @@
 </a>
 
     <!-- Center Navigation Links (Desktop) -->
-    <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink-soft">
-      <a href="#bundles" class="hover:text-terra transition whitespace-nowrap flex items-center gap-1.5">
-        <span class="text-xs">🎁</span><span>เซ็ตสุดคุ้ม</span>
-      </a>
-      <a href="#products" class="hover:text-terra transition whitespace-nowrap">สินค้าทั้งหมด</a>
-      <a href="#cooking-guide" class="hover:text-terra transition whitespace-nowrap">วิธีทอดให้อร่อย</a>
-      <a href="#story" class="hover:text-terra transition whitespace-nowrap">เรื่องราวแม่อร</a>
-      <a href="#faq" class="hover:text-terra transition whitespace-nowrap">คำถามพบบ่อย</a>
-      <a href="#contact" class="hover:text-terra transition whitespace-nowrap">ติดต่อร้าน</a>
-    </div>
+<div class="hidden xl:flex items-center gap-6 text-sm font-medium text-ink-soft">
+  <a href="#bundles" class="hover:text-terra transition whitespace-nowrap flex items-center gap-1.5">
+    <span class="text-xs">🎁</span><span>เซ็ตสุดคุ้ม</span>
+  </a>
+  <a href="#products" class="hover:text-terra transition whitespace-nowrap">สินค้าทั้งหมด</a>
+  <a href="#cooking-guide" class="hover:text-terra transition whitespace-nowrap">วิธีทอดให้อร่อย</a>
+  <a href="#story" class="hover:text-terra transition whitespace-nowrap">เรื่องราวเจ๊อร</a>
+  <a href="#faq" class="hover:text-terra transition whitespace-nowrap">คำถามพบบ่อย</a>
+  <a href="#contact" class="hover:text-terra transition whitespace-nowrap">ติดต่อร้าน</a>
+</div>
 
     <!-- Right Actions -->
     <div class="flex items-center gap-2 shrink-0">
@@ -172,47 +172,56 @@
   </div>
 </nav>
 
-<!-- HERO SECTION TEXT -->
-<div class="md:col-span-7">
+<!-- HERO SECTION TEXT (ปรับขนาดพอดีสายตา ไม่ล้น ไม่รก) -->
+<div class="md:col-span-7 space-y-4">
+  <!-- Badge หัวเรื่อง -->
   <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terra/10 border border-terra/20 text-terra text-xs font-semibold">
     <span>🏡</span>
-    <span class="truncate">ครัวบ้านไม้กลางหุบเขา · รับลมหนาวและไอแดดยามเช้า</span>
+    <span>ครัวบ้านไม้กลางหุบเขา · รับลมหนาวและไอแดดยามเช้า</span>
   </div>
-  <h1 class="mt-3 sm:mt-4 text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-ink">
-    หมูอาบแดด สูตรเจ๊อร <br class="hidden sm:inline">
-    <span class="text-terra">นุ่มฉ่ำ กลมกล่อม จากครัวไม้กลางหุบเขา</span>
-  </h1>
-  <p class="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-ink-soft leading-relaxed font-normal">
-    ทำสดใหม่จากบ้านไม้หลังเล็กกลางหมู่บ้านในหุบเขา คัดเนื้อสะโพกหมูมันน้อย หมักซอสสูตรเจ๊อร หวานเค็มละมุนกลมกล่อม ผึ่งลมหนาวและอาบแสงแดดอ่อนๆ ยามเช้า ไร้สารกันบูด ไร้กระเทียมและพริกไทย ทอดเพียง 3 นาที กลิ่นหอมฟุ้ง นุ่มฉ่ำ เด็กทานง่าย ผู้ใหญ่ติดใจ
+
+  <!-- หัวข้อหลัก ปรับขนาดกระชับ สบายตา -->
+  <div>
+    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-snug">
+      หมูอาบแดด สูตรเจ๊อร
+    </h1>
+    <div class="text-lg sm:text-xl lg:text-2xl font-semibold text-terra mt-1">
+      นุ่มฉ่ำ กลมกล่อม จากครัวไม้กลางหุบเขา
+    </div>
+  </div>
+
+  <!-- เนื้อหาบรรยาย ปรับระยะบรรทัดให้อ่านง่าย ไม่อึดอัด -->
+  <p class="text-xs sm:text-sm lg:text-base text-ink-soft leading-relaxed max-w-2xl font-normal">
+    ทำสดใหม่จากบ้านไม้หลังเล็กกลางหุบเขา คัดเนื้อสะโพกหมูมันน้อย หมักซอสสูตรเจ๊อร รสหวานเค็มละมุนกลมกล่อม ผึ่งลมหนาวและอาบแดดยามเช้า ไร้สารกันบูด ไม่ใส่กระเทียมและพริกไทย ทอดเพียง 3 นาที กลิ่นหอมฟุ้ง กรอบนอกนุ่มใน เด็กทานง่าย ผู้ใหญ่ติดใจ
   </p>
 
-  <!-- Trust Badges -->
-  <div class="mt-5 flex flex-wrap gap-2 text-xs">
-    <span class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1 shadow-sm">
+  <!-- จุดเด่น 3 ข้อ (Clean Pills) -->
+  <div class="pt-1 flex flex-wrap gap-2 text-xs">
+    <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm text-ink-soft">
       <span class="text-terra">✔</span> เนื้อสะโพกล้วน นุ่มฉ่ำ
     </span>
-    <span class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1 shadow-sm">
+    <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm text-ink-soft">
       <span class="text-terra">✔</span> แดดยามเช้า ลมหนาวธรรมชาติ
     </span>
-    <span class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1 shadow-sm">
+    <span class="px-3 py-1.5 rounded-xl bg-white border border-ink/10 font-medium flex items-center gap-1.5 shadow-sm text-ink-soft">
       <span class="text-terra">✔</span> ไร้สารกันบูด ซีลสุญญากาศ
     </span>
   </div>
 
-      <!-- Action Buttons -->
-      <div class="mt-8 flex gap-3 flex-wrap items-center">
-        <a href="#bundles" class="px-6 py-3.5 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-lg shadow-terra/20 flex items-center gap-2 text-sm sm:text-base">
-          <span>🎁</span> <span>เลือกเซ็ตสุดคุ้มส่งฟรี</span>
-        </a>
-        <a href="#products" class="px-5 py-3.5 rounded-xl bg-white border border-ink/15 text-ink font-semibold hover:bg-beige transition text-sm sm:text-base">
-          ดูสินค้าทั้งหมด
-        </a>
-        <a href="https://line.me/R/ti/p/~papa8128" target="_blank" rel="noopener" class="px-4 py-3.5 rounded-xl border border-line/40 text-line font-medium hover:bg-line/10 transition text-sm flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-line"></span>
-          <span>LINE @papa8128</span>
-        </a>
-      </div>
-    </div>
+  <!-- ปุ่มกดสั่งซื้อ -->
+  <div class="pt-2 flex gap-3 flex-wrap items-center">
+    <a href="#bundles" class="px-5 py-3 rounded-xl bg-terra text-white font-semibold hover:bg-terra-dark transition shadow-md shadow-terra/20 flex items-center gap-2 text-xs sm:text-sm">
+      <span>🎁</span> <span>เลือกเซ็ตสุดคุ้มส่งฟรี</span>
+    </a>
+    <a href="#products" class="px-4 py-3 rounded-xl bg-white border border-ink/15 text-ink font-semibold hover:bg-beige transition text-xs sm:text-sm">
+      ดูสินค้าทั้งหมด
+    </a>
+    <a href="https://line.me/R/ti/p/~papa8128" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-line/40 text-line font-medium hover:bg-line/10 transition text-xs sm:text-sm flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-line"></span>
+      <span>LINE @papa8128</span>
+    </a>
+  </div>
+</div>
 
     <!-- Hero Image Showcase (ชี้ไปที่โฟลเดอร์ images/hero1.jpg, hero2.jpg, hero3.jpg) -->
     <div class="md:col-span-5 relative">
@@ -406,7 +415,7 @@
 <section id="story" class="px-4 sm:px-6 py-12 sm:py-16 bg-cream w-full">
   <div class="max-w-3xl mx-auto text-center">
     <span class="inline-block px-3 py-1 rounded-full bg-terra/10 text-terra text-xs font-semibold mb-2">🏡 เรื่องราวของเรา</span>
-    <h2 class="text-2xl sm:text-3xl font-bold text-ink">จากบ้านไม้หลังเล็กกลางหุบเขา สู่ "หมูอาบแดด สูตรเจ๊อร"</h2>
+    <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-ink tracking-tight">จากบ้านไม้หลังเล็กกลางหุบเขา สู่ "หมูอาบแดด สูตรเจ๊อร"</h2>
     <div class="mt-5 space-y-3.5 text-xs sm:text-sm text-ink-soft leading-relaxed text-justify sm:text-center font-normal">
       <p>
         ณ หมู่บ้านเล็กๆ ที่ซ่อนตัวอยู่ท่ามกลางหุบเขาและอากาศเย็นสบายตลอดทั้งปี มีบ้านไม้หลังน้อยที่ควันฟืนลอยกรุ่นพร้อมกลิ่นหอมของอาหารเสมอ ที่นั่นคือครัวของ <strong>"เจ๊อร"</strong> ผู้รักในการทำอาหารและพิถีพิถันกับทุกจานที่ทำให้คนในบ้านทาน
